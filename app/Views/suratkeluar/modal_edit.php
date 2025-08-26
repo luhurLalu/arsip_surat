@@ -38,7 +38,7 @@
             <div class="row">
               <div class="col-md-6">
                 <label for="edit_file_surat" class="form-label">Ganti File (Opsional)</label>
-                <input type="file" name="file_surat" id="edit_file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <input type="file" name="file_surat" id="edit_file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
                 <?php if (!empty($surat['file_surat'])): ?>
                   <div id="edit_fileLama" class="form-text text-light mt-1">File lama: <a href="<?= base_url('uploads/suratkeluar/' . $surat['file_surat']) ?>" target="_blank" class="text-info"><?= esc($surat['file_surat']) ?></a></div>
                 <?php endif; ?>

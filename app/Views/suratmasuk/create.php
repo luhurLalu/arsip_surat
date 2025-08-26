@@ -17,48 +17,59 @@
   <?php endif; ?>
 
   <form action="<?= base_url('suratmasuk/store') ?>" method="post" enctype="multipart/form-data" class="form-dark">
-
+    <!-- Susunan field disusun sesuai urutan kolom tabel -->
     <div class="row mb-3">
       <div class="col-md-6">
         <label for="nomor_surat" class="form-label">Nomor Surat</label>
-        <input type="text" name="nomor_surat" id="nomor_surat" class="form-control" required value="<?= old('nomor_surat') ?>">
+        <input type="text" name="nomor_surat" id="nomor_surat" class="form-control text-uppercase" required value="<?= old('nomor_surat') ?>">
       </div>
       <div class="col-md-6">
         <label for="pengirim" class="form-label">Asal Surat</label>
-        <input type="text" name="pengirim" id="pengirim" class="form-control" required value="<?= old('pengirim') ?>">
+        <input type="text" name="pengirim" id="pengirim" class="form-control text-uppercase" required value="<?= old('pengirim') ?>">
       </div>
     </div>
 
     <div class="row mb-3">
       <div class="col-md-6">
-        <label for="tanggal_terima" class="form-label">Tanggal Terima</label>
-        <input type="text" name="tanggal_terima" id="tanggal_terima" class="form-control" required value="<?= old('tanggal_terima') ?>">
+        <label for="tujuan_surat" class="form-label">Diteruskan (Tujuan Surat)</label>
+        <select name="tujuan_surat" id="tujuan_surat" class="form-select text-uppercase" required onchange="toggleTujuanLainnya(this)">
+          <option value="">- Pilih Tujuan Surat -</option>
+          <option value="KEPALA KANTOR" <?= old('tujuan_surat')=='KEPALA KANTOR'?'selected':'' ?>>KEPALA KANTOR</option>
+          <option value="KASUBBAG TU" <?= old('tujuan_surat')=='KASUBBAG TU'?'selected':'' ?>>KASUBBAG TU</option>
+          <option value="SEKRETARIAT" <?= old('tujuan_surat')=='SEKRETARIAT'?'selected':'' ?>>SEKRETARIAT</option>
+          <option value="BIMBINGAN MASYARAKAT ISLAM" <?= old('tujuan_surat')=='BIMBINGAN MASYARAKAT ISLAM'?'selected':'' ?>>BIMBINGAN MASYARAKAT ISLAM</option>
+          <option value="PENDIDIKAN AGAMA ISLAM" <?= old('tujuan_surat')=='PENDIDIKAN AGAMA ISLAM'?'selected':'' ?>>PENDIDIKAN AGAMA ISLAM</option>
+          <option value="PENYELENGGARA HAJI" <?= old('tujuan_surat')=='PENYELENGGARA HAJI'?'selected':'' ?>>PENYELENGGARA HAJI</option>
+          <option value="Lainnya" <?= old('tujuan_surat')=='Lainnya'?'selected':'' ?>>Lainnya</option>
+        </select>
+        <input type="text" name="tujuan_surat_lainnya" id="tujuan_surat_lainnya" class="form-control text-uppercase mt-2" style="display:none;" placeholder="Isi tujuan surat lainnya..." value="<?= old('tujuan_surat_lainnya') ?>">
       </div>
       <div class="col-md-6">
-        <label for="perihal" class="form-label">Perihal</label>
-        <input type="text" name="perihal" id="perihal" class="form-control" required value="<?= old('perihal') ?>">
+        <label for="tanggal_terima" class="form-label">Tanggal Terima</label>
+        <input type="text" name="tanggal_terima" id="tanggal_terima" class="form-control" required value="<?= old('tanggal_terima') ?>">
       </div>
     </div>
 
     <div class="row mb-4">
       <div class="col-md-6">
-        <label for="file_surat" class="form-label">Unggah File</label>
-        <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-        <div id="filePreview"></div> 
+        <label for="perihal" class="form-label">Perihal</label>
+        <input type="text" name="perihal" id="perihal" class="form-control text-uppercase" required value="<?= old('perihal') ?>">
       </div>
       <div class="col-md-6">
-        <label for="tujuan_surat" class="form-label">Tujuan Surat</label>
-        <select name="tujuan_surat" id="tujuan_surat" class="form-select" required onchange="toggleTujuanLainnya(this)">
-          <option value="">- Pilih Tujuan Surat -</option>
-          <option value="Kepala Kantor" <?= old('tujuan_surat')=='Kepala Kantor'?'selected':'' ?>>KEPALA KANTOR</option>
-          <option value="KASUBBAG TU" <?= old('tujuan_surat')=='KASUBBAG TU'?'selected':'' ?>>KASUBBAG TU</option>
-          <option value="SETJEN" <?= old('tujuan_surat')=='SETJEN'?'selected':'' ?>>SEKRETARIAT</option>
-          <option value="BIMAS" <?= old('tujuan_surat')=='BIMAS'?'selected':'' ?>>BIMBINGAN MASYARAKAT ISLAM</option>
-          <option value="PENDIS" <?= old('tujuan_surat')=='PENDIS'?'selected':'' ?>>PENDIDIKAN AGAMA ISLAM</option>
-          <option value="PENYELENGGARA HAJI" <?= old('tujuan_surat')=='PENYELENGGARA HAJI'?'selected':'' ?>>PENYELENGGARA HAJI</option>
-          <option value="Lainnya" <?= old('tujuan_surat')=='Lainnya'?'selected':'' ?>>Lainnya</option>
-        </select>
-        <input type="text" name="tujuan_surat_lainnya" id="tujuan_surat_lainnya" class="form-control mt-2" style="display:none;" placeholder="Isi tujuan surat lainnya..." value="<?= old('tujuan_surat_lainnya') ?>">
+        <label for="file_surat" class="form-label">Unggah File (opsional)</label>
+  <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+        <div id="filePreview"></div>
+      </div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label for="isi_disposisi" class="form-label">Isi Disposisi</label>
+        <input type="text" name="isi_disposisi" id="isi_disposisi" class="form-control" value="<?= old('isi_disposisi') ?>" placeholder="Ringkasan disposisi (opsional)">
+      </div>
+      <div class="col-md-6">
+        <label for="tgl_disposisi" class="form-label">Tgl Disposisi</label>
+        <input type="text" name="tgl_disposisi" id="tgl_disposisi" class="form-control" value="<?= old('tgl_disposisi') ?>" placeholder="YYYY-MM-DD">
       </div>
     </div>
 
@@ -91,6 +102,14 @@
       altFormat: "l, d F Y",
       allowInput: true
     });
+    if (document.getElementById('tgl_disposisi')) {
+      flatpickr("#tgl_disposisi", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "l, d F Y",
+        allowInput: true
+      });
+    }
   });
   const inputFile = document.getElementById("file_surat");
   const previewFile = document.getElementById("filePreview");

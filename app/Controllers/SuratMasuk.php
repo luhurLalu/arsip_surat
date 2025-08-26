@@ -51,7 +51,9 @@ class SuratMasuk extends BaseController
             'pengirim'        => 'required',
             'tanggal_terima'  => 'required|valid_date',
             'perihal'         => 'required',
-            'file_surat'      => 'uploaded[file_surat]|mime_in[file_surat,application/pdf,image/jpeg,image/png]|max_size[file_surat,2048]'
+            'isi_disposisi'   => 'permit_empty',
+            'tgl_disposisi'   => 'permit_empty|valid_date',
+            'file_surat'      => 'uploaded[file_surat]|max_size[file_surat,2048]|mime_in[file_surat,application/pdf,image/jpeg,image/png]'
         ];
 
         if (!$this->validate($rules)) {
@@ -65,9 +67,12 @@ class SuratMasuk extends BaseController
             return redirect()->back()->withInput()->with('error', 'Nomor surat sudah ada di database, silakan gunakan nomor lain.');
         }
 
+        $fileName = null;
         $file = $this->request->getFile('file_surat');
-        $fileName = $file->getRandomName();
-        $file->move('uploads/suratmasuk', $fileName);
+        if ($file && $file->isValid()) {
+            $fileName = $file->getRandomName();
+            $file->move('uploads/suratmasuk', $fileName);
+        }
 
         $tujuanSurat = $this->request->getPost('tujuan_surat');
         if ($tujuanSurat === 'Lainnya') {
@@ -80,7 +85,9 @@ class SuratMasuk extends BaseController
             'tujuan_surat'   => $tujuanSurat,
             'tanggal_terima' => $this->request->getPost('tanggal_terima'),
             'perihal'        => $this->request->getPost('perihal'),
-            'file_surat'     => $fileName
+            'file_surat'     => $fileName,
+            'isi_disposisi'  => $this->request->getPost('isi_disposisi'),
+            'tgl_disposisi'  => $this->request->getPost('tgl_disposisi') ?: null,
         ]);
 
         return redirect()->to('suratmasuk')->with('success', 'Data berhasil disimpan.');

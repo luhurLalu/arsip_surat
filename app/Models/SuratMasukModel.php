@@ -15,8 +15,10 @@ class SuratMasukModel extends Model
         'pengirim',
         'tujuan_surat',
         'tanggal_terima',
-        'perihal',
-        'file_surat'
+    'perihal',
+    'file_surat',
+    'isi_disposisi',
+    'tgl_disposisi'
     ];
 
     // Aktifkan otomatis timestamp

@@ -35,7 +35,7 @@ class SuratKeluar extends BaseController
             'tujuan_surat'   => 'required',
             'tanggal_kirim'  => 'required|valid_date',
             'perihal'        => 'required',
-            'file_surat'     => 'uploaded[file_surat]|max_size[file_surat,2048]|ext_in[file_surat,pdf,jpg,jpeg,png,gif]'
+            'file_surat'     => 'uploaded[file_surat]|max_size[file_surat,2048]|ext_in[file_surat,pdf,jpg,jpeg,png]'
         ];
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('error', $validation->listErrors());

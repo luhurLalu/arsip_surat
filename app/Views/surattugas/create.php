@@ -40,7 +40,7 @@
       <div class="row">
         <div class="col-md-6">
           <label for="file_surat" class="form-label">File Surat (PDF/JPG/PNG/GIF, max 2MB)</label>
-          <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.gif">
+          <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
           <div id="filePreview"></div>
         </div>
         <div class="col-md-6">

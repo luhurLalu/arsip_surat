@@ -38,7 +38,7 @@
             <div class="row">
               <div class="col-md-6">
                 <label for="edit_file_surat_tugas" class="form-label">Ganti File (Opsional)</label>
-                <input type="file" name="file_surat" id="edit_file_surat_tugas" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <input type="file" name="file_surat" id="edit_file_surat_tugas" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
                 <div id="edit_filePreview_tugas" class="mt-2 text-info small"></div>
                 <div id="edit_fileLama_tugas" class="form-text text-light mt-1"></div>
               </div>

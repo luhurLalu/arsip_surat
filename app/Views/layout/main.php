@@ -16,7 +16,7 @@
     }
   </style>
   <meta charset="UTF-8">
-  <title>E-ARSIP | KEMENAG KLU<?= $this->renderSection('title') ? ' | ' . $this->renderSection('title') : '' ?></title>
+  <title>SI-MASE | KEMENAG KLU<?= $this->renderSection('title') ? ' | ' . $this->renderSection('title') : '' ?></title>
 
   <!-- Bootstrap CSS -->
   <link rel="icon" type="image/png" href="<?= base_url('images/Logo.png') ?>">
@@ -34,6 +34,8 @@
 
   <!-- Style Pendukung Layout -->
   <!-- Style kustom dipindahkan ke public/css/style.css --> 
+  <!-- Shared styles for archives (search/pagination/bulk-delete visuals) -->
+  <link rel="stylesheet" href="<?= base_url('css/archive.shared.css') ?>">
 </head>
 <body<?= service('uri')->getSegment(1) === '' || service('uri')->getSegment(1) === 'dashboard' ? ' class="dashboard-page"' : '' ?>>
 
@@ -45,7 +47,7 @@
       <div class="container-fluid justify-content-center d-flex px-3">
         <a class="navbar-brand d-flex align-items-center gap-2 mx-auto" href="<?= base_url('/') ?>">
           <img src="<?= base_url('images/logo.png') ?>" alt="Logo" width="32" height="32" class="shadow">
-          <span class="login-title-dashboard mb-0" style="font-size:1.7rem;line-height:1.1;">E-ARSIP KEMENAG KLU</span>
+          <span class="login-title-dashboard mb-0" style="font-size:1.7rem;line-height:1.1;">SI-MASE KEMENAG KLU</span>
         </a>
       </div>
     </nav>
@@ -157,7 +159,7 @@
   <?php endif; ?>
 
   <!-- 🔽 Konten Halaman -->
-  <main class="container">
+  <main class="container-fluid px-3">
     <?= $this->renderSection('content') ?>
   </main>
 
@@ -172,6 +174,8 @@
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <!-- Section for custom/global JS -->
   <script src="<?= base_url('js/index.js') ?>"></script>
+  <!-- Shared client logic for archive listings (after index.js and after Bootstrap) -->
+  <script src="<?= base_url('js/archive.shared.js') ?>" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // Enable Bootstrap tooltips
@@ -207,6 +211,9 @@
   </script>
   <!-- Section for page-specific scripts -->
   <?= $this->renderSection('scripts') ?>
+  
+  <!-- Global modals rendered at body level -->
+  <?= view('partials/modal_hapus') ?>
   </body>
 
 </html>

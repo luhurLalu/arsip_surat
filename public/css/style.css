@@ -386,12 +386,12 @@ textarea {
 }
 
 /* --- Surat Masuk Table Columns --- */
-.col-no { width: 40px; }
-.col-nomor { width: 160px; max-width: 160px; }
-.col-pengirim { width: 180px; max-width: 180px; }
-.col-tanggal { width: 140px; }
-.col-perihal { width: 180px; max-width: 180px; }
-.col-aksi { width: 210px; }
+.col-no { width: 48px; }
+.col-nomor { width: 180px; max-width: 180px; }
+.col-pengirim { width: 200px; max-width: 200px; }
+.col-tanggal { width: 140px; max-width:140px; }
+.col-perihal { width: 220px; max-width: 220px; }
+.col-aksi { width: 160px; max-width: 160px; }
 
 /* --- Surat Keluar Table Columns --- */
 .col-no { width: 40px; }
@@ -399,7 +399,25 @@ textarea {
 .col-tujuan { width: 180px; max-width: 180px; }
 .col-tanggal { width: 140px; }
 .col-perihal { width: 180px; max-width: 180px; }
-.col-aksi { width: 210px; }
+.col-aksi { width: 220px; max-width: 220px; }
+
+/* Make table wider by default so action buttons can fit on one line */
+.table { min-width: 920px; }
+
+/* Keep action buttons from wrapping into multiple rows */
+.action-btn-group {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Ensure truncate-text respects available column width inside table cells */
+.table td .truncate-text,
+.table th .truncate-text {
+  display: inline-block;
+  max-width: 220px;
+}
 
 /* --- Toast Notification Z-Index --- */
 .toast-z { z-index: 1100 !important; }
@@ -419,6 +437,28 @@ textarea {
   white-space: nowrap;
   vertical-align: bottom;
 }
+
+/* Local rules for Surat Masuk table to prevent overflow */
+#suratTable {
+  table-layout: fixed; /* respect column widths */
+  width: 100%;
+}
+
+#suratTable th, #suratTable td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#suratTable td .truncate-text, #suratTable th .truncate-text {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* If you prefer perihal to allow two-line wrap, we can enable it separately */
 
 /* ✨ Tooltip Custom Style */
 .tooltip-inner {

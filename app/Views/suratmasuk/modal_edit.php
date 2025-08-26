@@ -35,35 +35,35 @@
               <input type="text" name="perihal" id="edit_perihal_masuk" class="form-control text-uppercase" required>
             </div>
           </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="edit_isi_disposisi" class="form-label">Isi Disposisi</label>
+              <input type="text" name="isi_disposisi" id="edit_isi_disposisi" class="form-control" placeholder="Ringkasan disposisi (opsional)">
+            </div>
+            <div class="col-md-6">
+              <label for="edit_tgl_disposisi" class="form-label">Tgl Disposisi</label>
+              <input type="text" name="tgl_disposisi" id="edit_tgl_disposisi" class="form-control" placeholder="YYYY-MM-DD">
+            </div>
+          </div>
           <div class="mb-4">
             <div class="row">
               <div class="col-md-6">
                 <label for="edit_file_surat_masuk" class="form-label">Ganti File (Opsional)</label>
-                <input type="file" name="file_surat" id="edit_file_surat_masuk" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <input type="file" name="file_surat" id="edit_file_surat_masuk" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
                 <div id="edit_filePreview_masuk" class="mt-2 text-info small"></div>
                 <div id="edit_fileLama_masuk" class="form-text text-light mt-1"></div>
               </div>
               <div class="col-md-6">
                 <label for="edit_tujuan_surat" class="form-label">Tujuan Surat</label>
-                <?php
-                $presetTujuan = [
-                  'KEPALA KANTOR',
-                  'KASUBBAG TU',
-                  'SEKRETARIAT',
-                  'BIMBINGAN MASYARAKAT ISLAM',
-                  'PENDIDIKAN AGAMA ISLAM',
-                  'PENYELENGGARA HAJI',
-                ];
-                $isLainnya = isset($surat['tujuan_surat']) && !in_array($surat['tujuan_surat'], $presetTujuan);
-                ?>
+                <?php $presetTujuan = [ 'KEPALA KANTOR','KASUBBAG TU','SEKRETARIAT','BIMBINGAN MASYARAKAT ISLAM','PENDIDIKAN AGAMA ISLAM','PENYELENGGARA HAJI' ]; ?>
                 <select name="tujuan_surat" id="edit_tujuan_surat" class="form-select text-uppercase" required>
                   <option value="">- Pilih Tujuan Surat -</option>
                   <?php foreach ($presetTujuan as $opt): ?>
-                    <option value="<?= $opt ?>" <?= (isset($surat['tujuan_surat']) && $surat['tujuan_surat'] == $opt) ? 'selected' : '' ?>><?= $opt ?></option>
+                    <option value="<?= $opt ?>"><?= $opt ?></option>
                   <?php endforeach; ?>
-                  <option value="Lainnya" <?= $isLainnya ? 'selected' : '' ?>>Lainnya</option>
+                  <option value="Lainnya">Lainnya</option>
                 </select>
-                <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= $isLainnya ? $surat['tujuan_surat'] : '' ?>">
+                <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;">
                 <script>
                   document.addEventListener('DOMContentLoaded', function() {
                     var tujuanSelect = document.getElementById('edit_tujuan_surat');
@@ -76,6 +76,7 @@
                       } else {
                         tujuanLainnya.style.display = 'none';
                         tujuanLainnya.required = false;
+                        tujuanLainnya.value = '';
                       }
                     }
                     tujuanSelect.addEventListener('change', toggleLainnya);

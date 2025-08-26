@@ -18,7 +18,7 @@ $totalTugas  = $totalTugas  ?? 0;
   <section class="dashboard-card shadow-sm">
     <div class="card-header">
       <div class="marquee">
-        <span>📌 ARSIP SURAT KEMENAG KABUPATEN LOMBOK UTARA</span>
+        <span>📌 SISTEM INFORMASI MANAJEMEN ARSIP SURAT ELEKTRONIK KAB LOMBOK UTARA</span>
       </div>
     </div>
     <div class="chart-row">
@@ -36,6 +36,7 @@ $totalTugas  = $totalTugas  ?? 0;
           <div class="value"><?= esc($totalKeluar) ?></div>
           <div class="note">Total surat yang dikirim tahun ini</div>
         </div>
+        
         <div class="desc-box">
           <h5><i class="bi bi-briefcase"></i> Surat Tugas</h5>
           <div class="value"><?= esc($totalTugas) ?></div>

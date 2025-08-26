@@ -5,23 +5,21 @@ var baseUrl = window.baseUrl || '';
 document.addEventListener("DOMContentLoaded", () => {
     const table = document.querySelector("#suratTable");
     const rows = table?.querySelectorAll("tbody tr") || [];
-    const rowsPerPage = 7;
+  const rowsPerPage = 8;
     let currentPage = 1;
 
     const searchInput = document.getElementById("searchInput");
     const paginationContainer = document.getElementById("paginationControls");
     const noResultMessage = document.getElementById("noResultMessage");
 
-    function filterRows() {
-        const keyword = searchInput?.value.toLowerCase() || "";
-        rows.forEach(row => {
-            const nomor = row.cells[1]?.textContent.toLowerCase() || "";
-            const kolom2 = row.cells[2]?.textContent.toLowerCase() || "";
-            const perihal = row.cells[4]?.textContent.toLowerCase() || "";
-            const match = nomor.includes(keyword) || kolom2.includes(keyword) || perihal.includes(keyword);
-            row.dataset.visible = match ? "true" : "false";
-        });
-    }
+  function filterRows() {
+    const keyword = searchInput?.value.toLowerCase() || "";
+    rows.forEach(row => {
+      const text = (row.textContent || '').toLowerCase();
+      const match = text.includes(keyword);
+      row.dataset.visible = match ? "true" : "false";
+    });
+  }
 
     function showPage(page) {
         currentPage = page;
@@ -136,10 +134,63 @@ if (formEditMasuk && editButtonsMasuk.length > 0) {
       document.getElementById('edit_id_masuk').value = this.dataset.id;
       document.getElementById('edit_nomor_surat_masuk').value = this.dataset.nomor;
       document.getElementById('edit_pengirim').value = this.dataset.pengirim;
-      document.getElementById('edit_tujuan_surat').value = this.dataset.tujuan;
+      // Populate tujuan_surat and tujuan_surat_lainnya
+      const tujuanSelect = document.getElementById('edit_tujuan_surat');
+      const tujuanLainnyaInput = document.getElementById('edit_tujuan_surat_lainnya');
+      if (tujuanSelect) {
+        // Normalize dataset value
+        const rawTujuan = this.dataset.tujuan || '';
+        // Try to match an option, case-insensitive
+        let matched = false;
+        for (const opt of tujuanSelect.options) {
+          if (!opt.value) continue;
+          if (opt.value.toString().toLowerCase() === rawTujuan.toString().toLowerCase()) {
+            tujuanSelect.value = opt.value;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          // choose 'Lainnya' and set the free-text input
+          tujuanSelect.value = 'Lainnya';
+          if (tujuanLainnyaInput) {
+            tujuanLainnyaInput.style.display = '';
+            tujuanLainnyaInput.required = true;
+            tujuanLainnyaInput.value = rawTujuan;
+          }
+        } else {
+          if (tujuanLainnyaInput) {
+            tujuanLainnyaInput.style.display = 'none';
+            tujuanLainnyaInput.required = false;
+            tujuanLainnyaInput.value = '';
+          }
+        }
+      }
       if (window.flatpickr && document.getElementById('edit_tanggal_terima')) {
         flatpickr('#edit_tanggal_terima').setDate(this.dataset.tanggal, true);
         document.getElementById('edit_tanggal_terima').value = this.dataset.tanggal;
+      }
+      // Populate disposisi fields
+      if (document.getElementById('edit_isi_disposisi')) {
+        document.getElementById('edit_isi_disposisi').value = this.dataset.isi_disposisi || '';
+      }
+      if (document.getElementById('edit_tgl_disposisi')) {
+        const tglVal = this.dataset.tgl_disposisi || '';
+        if (window.flatpickr) {
+          try {
+            flatpickr('#edit_tgl_disposisi', {
+              dateFormat: 'Y-m-d',
+              altInput: true,
+              altFormat: 'l, d F Y',
+              allowInput: true
+            }).setDate(tglVal || null, true);
+            document.getElementById('edit_tgl_disposisi').value = tglVal;
+          } catch (e) {
+            document.getElementById('edit_tgl_disposisi').value = tglVal;
+          }
+        } else {
+          document.getElementById('edit_tgl_disposisi').value = tglVal;
+        }
       }
       document.getElementById('edit_perihal_masuk').value = this.dataset.perihal;
       document.getElementById('edit_fileLama_masuk').innerHTML = this.dataset.file ? `File lama: <a href='${baseUrl}/uploads/suratmasuk/${this.dataset.file}' target='_blank' class='text-info'>Lihat File</a>` : '';
@@ -170,23 +221,8 @@ if (formEditMasuk && editButtonsMasuk.length > 0) {
 // });
 
 // --- Handler hapus surat masuk ---
-document.addEventListener('DOMContentLoaded', function () {
-  // Handler hapus surat masuk (modular, mirip surat tugas)
-  const hapusMasukModal = document.getElementById('modalHapusSuratMasuk');
-  if (hapusMasukModal) {
-    hapusMasukModal.addEventListener('show.bs.modal', function (event) {
-      const button = event.relatedTarget;
-      if (!button) return;
-      const id = button.getAttribute('data-id');
-      const pengirim = button.getAttribute('data-pengirim');
-      const nomor = button.getAttribute('data-nomor');
-      const actionUrl = button.getAttribute('data-action');
-      const modalBody = document.getElementById('hapusMasukModalBody');
-      modalBody.innerHTML = `🗑️ Hapus surat dari <strong>${pengirim}</strong>?<br>Nomor: <strong>${nomor}</strong>`;
-      document.getElementById('formHapusSuratMasuk').setAttribute('action', actionUrl);
-    });
-  }
-});
+// Handled centrally in public/js/archive.shared.js to avoid duplicate/conflicting modal handlers.
+// Removed local handler to prevent Bootstrap delegated modal conflicts.
 
 // --- Fungsi tanggal edit surat keluar ---
 function setTanggalEditSuratKeluar(tanggal) {

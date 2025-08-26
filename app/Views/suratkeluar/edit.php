@@ -39,7 +39,7 @@
 
     <div class="mb-4">
       <label for="file_surat" class="form-label">Ganti File (Opsional)</label>
-      <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx">
+  <input type="file" name="file_surat" id="file_surat" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
       <?php if ($surat['file_surat']): ?>
         <div class="form-text text-light mt-1">
           File lama: <a href="<?= base_url('uploads/suratkeluar/' . $surat['file_surat']) ?>" target="_blank" class="text-info">Lihat File</a>
