@@ -458,6 +458,14 @@ textarea {
   white-space: nowrap;
 }
 
+/* Adjust Surat Masuk table column widths specifically:
+  - Make Tgl Disposisi same width as Tgl Terima
+  - Allocate the freed space to the No column so it appears wider */
+#suratTable .col-tgl-disposisi { width: 120px; max-width: 120px; }
+#suratTable .col-tanggal { width: 114px; max-width: 114px; }
+#suratTable .col-tujuan { width: 171px; max-width: 171px; }
+#suratTable .col-no { width: 65px; max-width: 65px; }
+
 /* If you prefer perihal to allow two-line wrap, we can enable it separately */
 
 /* ✨ Tooltip Custom Style */

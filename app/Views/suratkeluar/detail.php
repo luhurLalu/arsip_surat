@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     <dt class="col-sm-4">Tujuan Surat</dt>
                     <dd class="col-sm-8 text-uppercase"><?= esc($surat['tujuan_surat']) ?></dd>
 
-          <dt class="col-sm-4">Tanggal Kirim</dt>
+          <dt class="col-sm-4">Tanggal Surat</dt>
           <dd class="col-sm-8"><?= tanggal_indo($surat['tanggal_kirim']) ?></dd>
 
           <dt class="col-sm-4">Perihal</dt>

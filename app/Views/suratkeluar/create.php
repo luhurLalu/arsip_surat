@@ -23,14 +23,14 @@
         <input type="text" name="nomor_surat" id="nomor_surat" class="form-control" required value="<?= old('nomor_surat') ?>">
       </div>
       <div class="col-md-6">
-        <label for="pengirim" class="form-label">Asal Surat</label>
+        <label for="pengirim" class="form-label">Pembuat Surat</label>
         <input type="text" name="pengirim" id="pengirim" class="form-control text-uppercase" required value="<?= old('pengirim') ?>">
       </div>
     </div>
     <div class="row mb-3">
       <div class="col-md-6">
-        <label for="tanggal_kirim" class="form-label">Tanggal Kirim</label>
-        <input type="text" name="tanggal_kirim" id="tanggal_kirim" class="form-control" required value="<?= old('tanggal_kirim') ?>">
+        <label for="tanggal_surat" class="form-label">Tanggal Surat</label>
+        <input type="text" name="tanggal_surat" id="tanggal_surat" class="form-control" required value="<?= old('tanggal_surat') ?>">
       </div>
       <div class="col-md-6">
         <label for="perihal" class="form-label">Perihal</label>
@@ -71,9 +71,9 @@
 
 </div>
 <!-- Flatpickr + Preview Dinamis -->
-<script>
+    <script>
   document.addEventListener('DOMContentLoaded', function() {
-    flatpickr("#tanggal_kirim", {
+    flatpickr("#tanggal_surat", {
       dateFormat: "Y-m-d",
       altInput: true,
       altFormat: "l, d F Y",
@@ -101,6 +101,26 @@
     const sizeMB = (file.size / 1024 / 1024).toFixed(2);
     const label = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
     previewFile.innerHTML = label;
+  });
+  
+  // Toggle "Tujuan Surat Lainnya" input when user selects LAINNYA
+  function toggleTujuanLainnya(sel){
+    var lain = document.getElementById('tujuan_surat_lainnya');
+    if(!lain) return;
+  var v = (sel.value || '').toString().trim().toLowerCase();
+  if(v === 'lainnya'){
+      lain.style.display = '';
+      lain.required = true;
+    } else {
+      lain.style.display = 'none';
+      lain.required = false;
+    }
+  }
+
+  // Initialize visibility on load (handles old() values)
+  document.addEventListener('DOMContentLoaded', function(){
+    var sel = document.getElementById('tujuan_surat');
+    if(sel) toggleTujuanLainnya(sel);
   });
 </script>
 <?= $this->endSection() ?>

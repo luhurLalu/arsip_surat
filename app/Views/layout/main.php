@@ -88,13 +88,13 @@
           </ul>
 
           <div class="d-flex gap-2">
-            <a href="<?= base_url('suratmasuk/create') ?>" class="btn btn-outline-light btn-sm">
+            <a href="#" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratMasuk">
               <i class="bi bi-plus-circle"></i> Masuk
             </a>
-            <a href="<?= base_url('suratkeluar/create') ?>" class="btn btn-outline-primary btn-sm">
+            <a href="#" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratKeluar">
               <i class="bi bi-plus-circle-fill"></i> Keluar
             </a>
-            <a href="/surattugas/create" class="btn btn-success btn-sm text-dark">
+            <a href="#" class="btn btn-success btn-sm text-dark" data-bs-toggle="modal" data-bs-target="#modalCreateSuratTugas">
               <i class="bi bi-briefcase-fill"></i> Tugas
             </a>
           </div>
@@ -214,6 +214,9 @@
   
   <!-- Global modals rendered at body level -->
   <?= view('partials/modal_hapus') ?>
+  <?= view('suratmasuk/modal_create') ?>
+  <?= view('suratkeluar/modal_create') ?>
+  <?= view('surattugas/modal_create') ?>
   </body>
 
 </html>

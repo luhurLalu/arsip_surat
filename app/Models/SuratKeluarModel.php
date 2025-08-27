@@ -12,8 +12,9 @@ class SuratKeluarModel extends Model
 
     protected $allowedFields = [
         'nomor_surat',
-        'tujuan',
-        'tujuan_surat',
+    'tujuan',
+    'tujuan_surat',
+    'pengirim',
         'tanggal_kirim',
         'perihal',
         'file_surat'

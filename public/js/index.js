@@ -104,17 +104,17 @@ if (formEdit && editButtons.length > 0) {
         tujuanLainnya.required = false;
         tujuanLainnya.value = '';
       }
-      // Flatpickr for tanggal_kirim
-      if (window.flatpickr && document.getElementById('edit_tanggal_kirim')) {
-        flatpickr('#edit_tanggal_kirim', {
+      // Flatpickr for tanggal_surat
+      if (window.flatpickr && document.getElementById('edit_tanggal_surat')) {
+        flatpickr('#edit_tanggal_surat', {
           dateFormat: 'Y-m-d',
           altInput: true,
           altFormat: 'l, d F Y',
           allowInput: true
         }).setDate(this.dataset.tanggal, true);
-        document.getElementById('edit_tanggal_kirim').value = this.dataset.tanggal;
+        document.getElementById('edit_tanggal_surat').value = this.dataset.tanggal;
       } else {
-        document.getElementById('edit_tanggal_kirim').value = this.dataset.tanggal;
+        document.getElementById('edit_tanggal_surat').value = this.dataset.tanggal;
       }
       document.getElementById('edit_perihal').value = this.dataset.perihal;
       document.getElementById('edit_fileLama').innerHTML = this.dataset.file ? `File lama: <a href='${baseUrl}/uploads/suratkeluar/${this.dataset.file}' target='_blank' class='text-info'>Lihat File</a>` : '';
@@ -226,11 +226,11 @@ if (formEditMasuk && editButtonsMasuk.length > 0) {
 
 // --- Fungsi tanggal edit surat keluar ---
 function setTanggalEditSuratKeluar(tanggal) {
-  if (window.flatpickrEdit && document.getElementById('edit_tanggal_kirim')) {
+  if (window.flatpickrEdit && document.getElementById('edit_tanggal_surat')) {
     window.flatpickrEdit.setDate(tanggal, true);
-    document.getElementById('edit_tanggal_kirim').value = tanggal;
-  } else if (document.getElementById('edit_tanggal_kirim')) {
-    document.getElementById('edit_tanggal_kirim').value = tanggal;
+    document.getElementById('edit_tanggal_surat').value = tanggal;
+  } else if (document.getElementById('edit_tanggal_surat')) {
+    document.getElementById('edit_tanggal_surat').value = tanggal;
   }
 }
 

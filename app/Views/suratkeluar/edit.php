@@ -21,15 +21,32 @@
         <input type="text" name="nomor_surat" id="nomor_surat" class="form-control" value="<?= old('nomor_surat', esc($surat['nomor_surat'])) ?>" readonly required>
       </div>
       <div class="col-md-6">
-        <label for="tujuan" class="form-label">Tujuan</label>
-        <input type="text" name="tujuan" id="tujuan" class="form-control" value="<?= old('tujuan', esc($surat['tujuan'])) ?>" required>
+        <label for="pengirim" class="form-label">Pembuat Surat</label>
+        <input type="text" name="pengirim" id="pengirim" class="form-control text-uppercase" value="<?= old('pengirim', esc($surat['pengirim'] ?? '')) ?>" required>
       </div>
     </div>
 
     <div class="row mb-3">
       <div class="col-md-6">
-        <label for="tanggal_kirim" class="form-label">Tanggal Kirim</label>
-        <input type="text" name="tanggal_kirim" id="tanggal_kirim" class="form-control" value="<?= old('tanggal_kirim', esc($surat['tanggal_kirim'])) ?>" required>
+        <label for="tujuan_surat" class="form-label">Tujuan Surat</label>
+        <select name="tujuan_surat" id="tujuan_surat" class="form-select" required onchange="toggleTujuanLainnya(this)">
+          <option value="">- PILIH TUJUAN SURAT -</option>
+          <?php
+            $opts = ['KEPALA KANTOR','KASUBBAG TU','SEKRETARIAT','BIMBINGAN MASYARAKAT','PENDIDIKAN AGAMA ISLAM','PENYELENGGARA HAJI','LAINNYA'];
+            $current = old('tujuan_surat', $surat['tujuan_surat'] ?? $surat['tujuan'] ?? '');
+          ?>
+          <?php foreach ($opts as $opt): ?>
+            <option value="<?= $opt ?>" <?= $current == $opt ? 'selected' : '' ?>><?= $opt ?></option>
+          <?php endforeach; ?>
+        </select>
+        <input type="text" name="tujuan_surat_lainnya" id="tujuan_surat_lainnya" class="form-control mt-2" style="display:<?= in_array($current, $opts) ? 'none' : '' ?>;" placeholder="Isi tujuan surat lainnya..." value="<?= in_array($current, $opts) ? '' : esc($current) ?>">
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="tanggal_surat" class="form-label">Tanggal Surat</label>
+        <input type="text" name="tanggal_surat" id="tanggal_surat" class="form-control" value="<?= old('tanggal_surat', esc($surat['tanggal_kirim'])) ?>" required>
       </div>
       <div class="col-md-6">
         <label for="perihal" class="form-label">Perihal</label>
@@ -57,14 +74,14 @@
   </form>
 </div>
 
-<script>
+    <script>
   document.addEventListener('DOMContentLoaded', function() {
-    flatpickr("#tanggal_kirim", {
+    flatpickr("#tanggal_surat", {
       dateFormat: "Y-m-d",
       altInput: true,
       altFormat: "l, d F Y",
       allowInput: true,
-      defaultDate: document.getElementById('tanggal_kirim').value
+      defaultDate: document.getElementById('tanggal_surat').value
     });
   });
 
@@ -97,3 +114,21 @@
 </script>
 
 <?= $this->endSection() ?>
+
+<script>
+function toggleTujuanLainnya(sel){
+  var lain = document.getElementById('tujuan_surat_lainnya');
+  if(!lain) return;
+  var v = (sel.value || '').toString().trim().toLowerCase();
+  if(v === 'lainnya'){
+    lain.style.display = '';
+    lain.required = true;
+  } else {
+    lain.style.display = 'none';
+    lain.required = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var sel = document.getElementById('tujuan_surat'); if(sel) toggleTujuanLainnya(sel);
+});
+</script>

@@ -45,9 +45,9 @@
                         </th>
                         <th class="col-no">No</th>
                         <th class="col-nomor">Nomor Surat</th>
-                        <th class="col-pengirim">Asal Surat</th>
+                        <th class="col-pengirim">Pembuat Surat</th>
                         <th class="col-tujuan">Tujuan Surat</th>
-                        <th class="col-tanggal">Tanggal Terima</th>
+                        <th class="col-tanggal">Tanggal Surat</th>
                         <th class="col-perihal">Perihal</th>
                         <th class="col-aksi">Aksi</th>
                     </tr>
@@ -66,10 +66,10 @@
                                 <span class="truncate-text" data-bs-toggle="tooltip" title="<?= esc($s['nomor_surat']) ?>"><?= esc($s['nomor_surat']) ?></span>
                             </td>
                             <td class="col-pengirim">
-                                <span class="truncate-text" data-bs-toggle="tooltip" title="<?= esc($s['pengirim'] ?? '-') ?>">
-                                    <?= esc($s['pengirim'] ?? '-') ?>
-                                </span>
-                            </td>
+                                    <span class="truncate-text" data-bs-toggle="tooltip" title="<?= esc($s['pengirim'] ?? $s['tujuan_surat'] ?? '-') ?>">
+                                        <?= esc($s['pengirim'] ?? $s['tujuan_surat'] ?? '-') ?>
+                                    </span>
+                                </td>
                             <td class="col-tujuan">
                                 <span class="truncate-text" data-bs-toggle="tooltip" title="<?= esc($s['tujuan_surat']) ?>"><?= esc($s['tujuan_surat']) ?></span>
                             </td>
@@ -85,8 +85,8 @@
                                     <a href="#" class="btn btn-warning btn-sm text-dark btn-edit-suratkeluar"
                                         data-id="<?= $s['id'] ?>"
                                         data-nomor="<?= esc($s['nomor_surat']) ?>"
-                                        data-pengirim="<?= esc($s['pengirim'] ?? $s['tujuan'] ?? '-') ?>"
-                                        data-tujuan="<?= esc($s['tujuan_surat']) ?>"
+                                        data-pengirim="<?= esc($s['pengirim'] ?? $s['tujuan_surat'] ?? '-') ?>"
+                                        data-tujuan="<?= esc($s['tujuan_surat'] ?? '') ?>"
                                         data-tanggal="<?= esc($s['tanggal_kirim']) ?>"
                                         data-perihal="<?= esc($s['perihal']) ?>"
                                         data-file="<?= esc($s['file_surat']) ?>"

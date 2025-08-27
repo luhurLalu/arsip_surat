@@ -19,15 +19,15 @@
               <label for="edit_nomor_surat" class="form-label">Nomor Surat</label>
               <input type="text" name="nomor_surat" id="edit_nomor_surat" class="form-control" readonly required value="<?= isset($surat['nomor_surat']) ? esc($surat['nomor_surat']) : '' ?>">
             </div>
-            <div class="col-md-6">
-              <label for="edit_pengirim" class="form-label">Asal Surat</label>
+              <div class="col-md-6">
+              <label for="edit_pengirim" class="form-label">Pembuat Surat</label>
               <input type="text" name="pengirim" id="edit_pengirim" class="form-control text-uppercase" required value="">
             </div>
           </div>
           <div class="row mb-3">
             <div class="col-md-6">
-              <label for="edit_tanggal_kirim" class="form-label">Tanggal Kirim</label>
-              <input type="text" name="tanggal_kirim" id="edit_tanggal_kirim" class="form-control" required value="<?= isset($surat['tanggal_kirim']) ? esc($surat['tanggal_kirim']) : '' ?>">
+                <label for="edit_tanggal_surat" class="form-label">Tanggal Surat</label>
+                <input type="text" name="tanggal_surat" id="edit_tanggal_surat" class="form-control" required value="<?= isset($surat['tanggal_kirim']) ? esc($surat['tanggal_kirim']) : '' ?>">
             </div>
             <div class="col-md-6">
               <label for="edit_perihal" class="form-label">Perihal</label>
@@ -63,7 +63,7 @@
                   <?php foreach ($presetTujuan as $opt): ?>
                     <option value="<?= $opt ?>" <?= (isset($surat['tujuan_surat']) && $surat['tujuan_surat'] == $opt) ? 'selected' : '' ?>><?= $opt ?></option>
                   <?php endforeach; ?>
-                  <option value="Lainnya" <?= $isLainnya ? 'selected' : '' ?>>Lainnya</option>
+                  <option value="LAINNYA" <?= $isLainnya ? 'selected' : '' ?>>LAINNYA</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= $isLainnya ? $surat['tujuan_surat'] : '' ?>">
                 <script>
@@ -72,7 +72,9 @@
                     var tujuanLainnya = document.getElementById('edit_tujuan_surat_lainnya');
 
                     function toggleLainnya() {
-                      if (tujuanSelect.value === 'Lainnya') {
+                      if (!tujuanLainnya || !tujuanSelect) return;
+                      var v = (tujuanSelect.value || '').toString().trim().toLowerCase();
+                      if (v === 'lainnya') {
                         tujuanLainnya.style.display = '';
                         tujuanLainnya.required = true;
                       } else {
@@ -80,10 +82,13 @@
                         tujuanLainnya.required = false;
                       }
                     }
-                    tujuanSelect.addEventListener('change', toggleLainnya);
+                    if(tujuanSelect) tujuanSelect.addEventListener('change', toggleLainnya);
                     toggleLainnya();
                   });
                 </script>
+                      // Datepicker initialization is handled in client JS. The edit modal
+                      // will receive the selected date value from the edit button dataset
+                      // via the central JS in public/js/index.js, so no inline JS is needed here.
               </div>
             </div>
           </div>

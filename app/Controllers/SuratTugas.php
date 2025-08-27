@@ -50,7 +50,8 @@ class SuratTugas extends BaseController
         $file->move('uploads/surattugas', $fileName);
 
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive 'Lainnya'
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
 
@@ -91,7 +92,8 @@ class SuratTugas extends BaseController
             return redirect()->back()->withInput()->with('error', $this->validator->listErrors());
         }
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive 'Lainnya'
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
         $data = [

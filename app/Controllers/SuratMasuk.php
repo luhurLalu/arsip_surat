@@ -75,7 +75,8 @@ class SuratMasuk extends BaseController
         }
 
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive 'Lainnya' (e.g. LAINNYA)
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
 
@@ -147,7 +148,8 @@ class SuratMasuk extends BaseController
 
         // Ambil tujuan_surat dari dropdown, jika Lainnya ambil dari input manual
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive 'Lainnya'
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
         $data = [

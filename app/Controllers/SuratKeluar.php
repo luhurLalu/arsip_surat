@@ -32,8 +32,10 @@ class SuratKeluar extends BaseController
         $validation = \Config\Services::validation();
         $rules = [
             'nomor_surat'    => 'required',
+            'pengirim'       => 'required',
             'tujuan_surat'   => 'required',
-            'tanggal_kirim'  => 'required|valid_date',
+            // front-end uses `tanggal_surat` — map to DB `tanggal_kirim` when saving
+            'tanggal_surat'  => 'required|valid_date',
             'perihal'        => 'required',
             'file_surat'     => 'uploaded[file_surat]|max_size[file_surat,2048]|ext_in[file_surat,pdf,jpg,jpeg,png]'
         ];
@@ -51,14 +53,19 @@ class SuratKeluar extends BaseController
         $file = $this->request->getFile('file_surat');
         $fileName = $file->getRandomName();
         $file->move('uploads/suratkeluar', $fileName);
+        $pengirim = $this->request->getPost('pengirim');
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive value for "Lainnya" (e.g. LAINNYA)
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
         $this->suratKeluar->save([
             'nomor_surat'   => $nomorSurat,
+            'pengirim'      => $pengirim,
             'tujuan_surat'  => $tujuanSurat,
-            'tanggal_kirim' => $this->request->getPost('tanggal_kirim'),
+            'tujuan'        => $tujuanSurat,
+            // map posted tanggal_surat -> DB tanggal_kirim
+            'tanggal_kirim' => $this->request->getPost('tanggal_surat'),
             'perihal'       => $this->request->getPost('perihal'),
             'file_surat'    => $fileName
         ]);
@@ -85,20 +92,26 @@ class SuratKeluar extends BaseController
         $rules = [
             'nomor_surat'   => 'required',
             'tujuan_surat'  => 'required',
-            'tanggal_kirim' => 'required|valid_date',
+            'pengirim'      => 'required',
+            // accept front-end field nama `tanggal_surat`
+            'tanggal_surat' => 'required|valid_date',
             'perihal'       => 'required',
         ];
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('error', $this->validator->listErrors());
         }
         $tujuanSurat = $this->request->getPost('tujuan_surat');
-        if ($tujuanSurat === 'Lainnya') {
+        // support case-insensitive value for "Lainnya"
+        if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
         $data = [
             'nomor_surat'   => $this->request->getPost('nomor_surat'),
+            'pengirim'      => $this->request->getPost('pengirim'),
             'tujuan_surat'  => $tujuanSurat,
-            'tanggal_kirim' => $this->request->getPost('tanggal_kirim'),
+            'tujuan'        => $tujuanSurat,
+            // map posted tanggal_surat -> DB tanggal_kirim
+            'tanggal_kirim' => $this->request->getPost('tanggal_surat'),
             'perihal'       => $this->request->getPost('perihal'),
         ];
         $file = $this->request->getFile('file_surat');
