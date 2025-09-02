@@ -2,10 +2,10 @@
 (function(){
   function initCreateModal() {
     document.getElementById('modalCreateSuratMasuk')?.addEventListener('shown.bs.modal', function(){
-      var modal = this;
-      var dateEl = modal.querySelector('#create_tanggal_terima'); if(dateEl) flatpickr(dateEl,{dateFormat:'Y-m-d',altInput:true,altFormat:'l, d F Y',allowInput:true});
-      var tglDisp = modal.querySelector('#create_tgl_disposisi'); if(tglDisp) flatpickr(tglDisp,{dateFormat:'Y-m-d',altInput:true,altFormat:'l, d F Y',allowInput:true});
-      var inpf = modal.querySelector('#create_file_surat_masuk'); if(inpf) inpf.addEventListener('change', function(){ var f=this.files[0]; var preview = modal.querySelector('#create_filePreview_masuk'); if(preview) preview.innerHTML = f ? f.name : ''; });
+  var modal = this;
+  try { window.attachFlatpickr('#create_tanggal_terima'); } catch(e){}
+  try { window.attachFlatpickr('#create_tgl_disposisi'); } catch(e){}
+  try { window.attachFilePreview('#create_file_surat_masuk', '#create_filePreview_masuk'); } catch(e){}
     });
 
     // Toggle 'Lainnya' behavior

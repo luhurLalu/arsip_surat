@@ -1,36 +1,18 @@
 // Module: suratkeluar modal and page behaviors (create + edit + standalone pages)
 (function(){
   document.addEventListener('DOMContentLoaded', function() {
-    // helper: safe flatpickr attach
-    function attachFlatpickr(selector){ try{ var el = document.querySelector(selector); if(el) flatpickr(selector, {dateFormat:'Y-m-d',altInput:true,altFormat:'l, d F Y',allowInput:true, defaultDate: el.value || null}); }catch(e){} }
-
-    // Attach to modal-specific and page-specific fields
-    attachFlatpickr('#create_tanggal_surat');
-    attachFlatpickr('#edit_tanggal_surat');
-    attachFlatpickr('#tanggal_surat');
+  // Use shared attachFlatpickr helper
+  try { window.attachFlatpickr('#create_tanggal_surat'); } catch(e){}
+  try { window.attachFlatpickr('#edit_tanggal_surat'); } catch(e){}
+  try { window.attachFlatpickr('#tanggal_surat'); } catch(e){}
 
     // File icons map (shared)
     window.fileIcons = window.fileIcons || { pdf: 'bi-file-earmark-pdf-fill text-danger', doc: 'bi-file-earmark-word-fill text-primary', docx: 'bi-file-earmark-word-fill text-primary', jpg: 'bi-file-earmark-image-fill text-warning', jpeg: 'bi-file-earmark-image-fill text-warning', png: 'bi-file-earmark-image-fill text-warning' };
 
-    // Generic file preview binder for various ids
-    function bindFilePreview(inputId, previewId){
-      var inp = document.getElementById(inputId); if(!inp) return;
-      var prev = document.getElementById(previewId);
-      inp.addEventListener('change', function(){
-        var file = this.files && this.files[0];
-        if(!prev) return;
-        if(!file){ prev.innerHTML = ''; return; }
-        var ext = (file.name.split('.').pop()||'').toLowerCase();
-        var icon = window.fileIcons[ext] || 'bi-file-earmark-fill text-light';
-        var sizeMB = (file.size / 1024 / 1024).toFixed(2);
-        prev.innerHTML = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
-      });
-    }
-
-    // Bind common ids used in modal and standalone edit pages
-    bindFilePreview('create_file_surat', 'create_filePreview');
-    bindFilePreview('edit_file_surat', 'edit_filePreview');
-    bindFilePreview('file_surat', 'filePreview');
+  // Use shared attachFilePreview helper
+  try { window.attachFilePreview('#create_file_surat', '#create_filePreview'); } catch(e){}
+  try { window.attachFilePreview('#edit_file_surat', '#edit_filePreview'); } catch(e){}
+  try { window.attachFilePreview('#file_surat', '#filePreview'); } catch(e){}
 
     // Toggle 'Lainnya' behaviors (create/edit/page)
     function bindToggle(selId, lainId){

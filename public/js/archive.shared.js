@@ -14,6 +14,16 @@ document.addEventListener('DOMContentLoaded', function () {
   const modalBody = document.getElementById('hapusGlobalModalBody');
   const formHapusGlobal = document.getElementById('formHapusGlobal');
 
+  // small helper to avoid injecting unescaped HTML into the modal
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function isBootstrapAvailable() { return typeof bootstrap !== 'undefined' && bootstrap.Modal; }
   function showModal(el) { if (isBootstrapAvailable()) { try { bootstrap.Modal.getOrCreateInstance(el).show(); } catch (e) { return false; } return true; } return false; }
   function hideModal(el) { if (isBootstrapAvailable()) { try { bootstrap.Modal.getOrCreateInstance(el).hide(); } catch (e) {} } }
@@ -165,7 +175,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const actionUrl = btn.getAttribute('data-action');
       const title = btn.getAttribute('data-tujuan') || btn.getAttribute('data-pengirim') || '';
       const nomor = btn.getAttribute('data-nomor') || '';
-      if (modalBody) modalBody.innerHTML = `🗑️ Hapus surat <strong>${title}</strong>?<br>Nomor: <strong>${nomor}</strong>`;
+      if (modalBody) {
+        // display uppercase and escape any HTML characters
+        const safeTitle = escapeHtml((title || '').toUpperCase());
+        const safeNomor = escapeHtml((nomor || '').toUpperCase());
+        modalBody.innerHTML = `🗑️ Hapus surat <strong>${safeTitle}</strong>?<br>Nomor: <strong>${safeNomor}</strong>`;
+      }
       if (formHapusGlobal) formHapusGlobal.setAttribute('action', actionUrl || '#');
 
       // Clean any stray backdrop and body state
@@ -184,3 +199,31 @@ function debounce(fn, wait) {
   let t;
   return function () { clearTimeout(t); t = setTimeout(() => fn.apply(this, arguments), wait); };
 }
+
+  /* ----- Shared helpers: file preview and flatpickr wrapper ----- */
+  window.attachFilePreview = function(inputSelectorOrEl, previewSelectorOrEl) {
+    try {
+      var inputEl = (typeof inputSelectorOrEl === 'string') ? document.querySelector(inputSelectorOrEl) : inputSelectorOrEl;
+      var previewEl = (typeof previewSelectorOrEl === 'string') ? document.querySelector(previewSelectorOrEl) : previewSelectorOrEl;
+      if (!inputEl || !previewEl) return false;
+      inputEl.addEventListener('change', function(){
+        var f = this.files && this.files[0];
+        if (!f) return previewEl.innerHTML = '';
+        var ext = (f.name||'').split('.').pop().toLowerCase();
+        var icon = (window.fileIcons && window.fileIcons[ext]) || 'bi-file-earmark-fill text-light';
+        var sizeMB = (f.size/1024/1024).toFixed(2);
+        previewEl.innerHTML = '<i class="bi '+icon+'"></i> '+f.name+' ('+sizeMB+' MB)';
+      });
+      return true;
+    } catch(e){ return false; }
+  };
+
+  window.attachFlatpickr = function(selector) {
+    try {
+      if (!window.flatpickr) return false;
+      var el = (typeof selector === 'string') ? document.querySelector(selector) : selector;
+      if (!el) return false;
+      flatpickr(el, { dateFormat: 'Y-m-d', altInput: true, altFormat: 'l, d F Y', allowInput: true });
+      return true;
+    } catch(e) { return false; }
+  };

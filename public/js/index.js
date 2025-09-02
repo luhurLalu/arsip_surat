@@ -19,17 +19,7 @@ window.fileIcons = window.fileIcons || {
  * inputEl: HTMLInputElement
  * previewEl: HTMLElement
  */
-function initFilePreview(inputEl, previewEl) {
-  if (!inputEl || !previewEl) return;
-  inputEl.addEventListener('change', function () {
-    const file = this.files && this.files[0];
-    if (!file) return previewEl.innerHTML = "";
-    const ext = (file.name || '').split('.').pop().toLowerCase();
-    const icon = window.fileIcons[ext] || 'bi-file-earmark-fill text-light';
-    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-    previewEl.innerHTML = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
-  });
-}
+// Use shared helper attachFilePreview from archive.shared.js
 
 // --- Modal Edit Surat Keluar ---
 const editButtons = document.querySelectorAll('.btn-edit-suratkeluar');
@@ -281,34 +271,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputFile = document.getElementById("modalFileSurat");
   const previewFile = document.getElementById("modalFilePreview");
   if (inputFile && previewFile) {
-  initFilePreview(inputFile, previewFile);
+    try { window.attachFilePreview('#modalFileSurat', '#modalFilePreview'); } catch(e) {}
   }
 
   // --- Preview file upload Modal Edit Surat Masuk ---
   const inputFileEditMasuk = document.getElementById("edit_file_surat_masuk");
   const previewFileEditMasuk = document.getElementById("edit_filePreview_masuk");
   if (inputFileEditMasuk && previewFileEditMasuk) {
-  initFilePreview(inputFileEditMasuk, previewFileEditMasuk);
+    try { window.attachFilePreview('#edit_file_surat_masuk', '#edit_filePreview_masuk'); } catch(e) {}
   }
 
   // --- Flatpickr untuk modal tambah & edit surat masuk ---
   if (window.flatpickr) {
-    if (document.getElementById("modalTanggalTerima")) {
-      flatpickr("#modalTanggalTerima", {
-        dateFormat: "Y-m-d",
-        altInput: true,
-        altFormat: "l, d F Y",
-        allowInput: true
-      });
-    }
-    if (document.getElementById("edit_tanggal_terima")) {
-      flatpickr("#edit_tanggal_terima", {
-        dateFormat: "Y-m-d",
-        altInput: true,
-        altFormat: "l, d F Y",
-        allowInput: true
-      });
-    }
+    try { window.attachFlatpickr('#modalTanggalTerima'); } catch(e){}
+    try { window.attachFlatpickr('#edit_tanggal_terima'); } catch(e){}
   }
 });
 
@@ -361,16 +337,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputFileKeluar = document.getElementById("modalFileSuratKeluar");
   const previewFileKeluar = document.getElementById("modalFilePreviewKeluar");
   if (inputFileKeluar && previewFileKeluar) {
-  initFilePreview(inputFileKeluar, previewFileKeluar);
+    try { window.attachFilePreview('#modalFileSuratKeluar', '#modalFilePreviewKeluar'); } catch(e){}
   }
 
   // --- Flatpickr untuk modal tambah surat keluar ---
-  if (window.flatpickr && document.getElementById("modalTanggalKirim")) {
-    flatpickr("#modalTanggalKirim", {
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "l, d F Y",
-      allowInput: true
-    });
-  }
+  try { if (window.flatpickr) window.attachFlatpickr('#modalTanggalKirim'); } catch(e){}
 });

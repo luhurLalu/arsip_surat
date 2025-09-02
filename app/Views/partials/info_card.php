@@ -9,37 +9,37 @@ $backUrl = $backUrl ?? base_url();
   </div>
   <div class="info-zone">
     <dl class="row mb-4">
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-hash"></i> Nomor Surat :</dt>
-      <dd class="col-sm-8 label-value text-uppercase"><?= esc($surat['nomor_surat'] ?? '-') ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-hash me-2"></i> Nomor Surat :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center text-uppercase"><?= esc($surat['nomor_surat'] ?? '-') ?></dd>
 
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-person-fill"></i> Pengirim :</dt>
-      <dd class="col-sm-8 label-value text-uppercase"><?= esc($surat['pengirim'] ?? $surat['asal'] ?? '-') ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-person-fill me-2"></i> Pengirim :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center text-uppercase"><?= esc($surat['pengirim'] ?? $surat['asal'] ?? '-') ?></dd>
 
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-geo-alt-fill"></i> Tujuan Surat :</dt>
-      <dd class="col-sm-8 label-value text-uppercase"><?= esc($surat['tujuan_surat'] ?? '-') ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-geo-alt-fill me-2"></i> Tujuan Surat :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center text-uppercase"><?= esc($surat['tujuan_surat'] ?? '-') ?></dd>
 
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-calendar-event-fill"></i> Tanggal :</dt>
-      <dd class="col-sm-8 label-value"><?= $surat['tanggal_kirim'] ?? ($surat['tanggal_tugas'] ?? ($surat['tanggal_terima'] ?? '-')) ? tanggal_indo($surat['tanggal_kirim'] ?? ($surat['tanggal_tugas'] ?? ($surat['tanggal_terima'] ?? ''))) : '-' ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-calendar-event-fill me-2"></i> Tanggal :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center"><?= $surat['tanggal_kirim'] ?? ($surat['tanggal_tugas'] ?? ($surat['tanggal_terima'] ?? '-')) ? tanggal_indo($surat['tanggal_kirim'] ?? ($surat['tanggal_tugas'] ?? ($surat['tanggal_terima'] ?? ''))) : '-' ?></dd>
 
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-file-earmark-text-fill"></i> Perihal :</dt>
-      <dd class="col-sm-8 label-value text-uppercase"><?= esc($surat['perihal'] ?? '-') ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-file-earmark-text-fill me-2"></i> Perihal :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center text-uppercase"><?= esc($surat['perihal'] ?? '-') ?></dd>
 
-      <dt class="col-sm-4 label-fixed"><i class="bi bi-chat-left-text-fill"></i> Isi Disposisi :</dt>
-      <dd class="col-sm-8 label-value"><?= !empty($surat['isi_disposisi']) ? esc($surat['isi_disposisi']) : '-' ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-start"><i class="bi bi-chat-left-text-fill me-2"></i> Isi Disposisi :</dt>
+  <dd class="col-sm-8 label-value"><?= !empty($surat['isi_disposisi']) ? esc($surat['isi_disposisi']) : '-' ?></dd>
 
       <?php if (!empty($surat['tujuan_surat'])): ?>
-        <dt class="col-sm-4 label-fixed"><i class="bi bi-arrow-right-circle-fill"></i> Diteruskan :</dt>
-        <dd class="col-sm-8 label-value text-uppercase"><?= esc($surat['tujuan_surat']) ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-arrow-right-circle-fill me-2"></i> Diteruskan :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center text-uppercase"><?= esc($surat['tujuan_surat']) ?></dd>
       <?php endif ?>
 
       <?php if (!empty($surat['created_at'])): ?>
-        <dt class="col-sm-4 label-fixed"><i class="bi bi-clock-fill"></i> Waktu Input :</dt>
-        <dd class="col-sm-8 label-value"><?= tanggal_indo($surat['created_at']) ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-clock-fill me-2"></i> Waktu Input :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center"><?= tanggal_indo($surat['created_at']) ?></dd>
       <?php endif ?>
 
       <?php if (!empty($surat['updated_at'])): ?>
-        <dt class="col-sm-4 label-fixed"><i class="bi bi-arrow-clockwise"></i> Update Terakhir :</dt>
-        <dd class="col-sm-8 label-value"><?= tanggal_indo($surat['updated_at']) ?></dd>
+  <dt class="col-sm-4 label-fixed d-flex align-items-center"><i class="bi bi-arrow-clockwise me-2"></i> Update Terakhir :</dt>
+  <dd class="col-sm-8 label-value d-flex align-items-center"><?= tanggal_indo($surat['updated_at']) ?></dd>
       <?php endif ?>
     </dl>
 
