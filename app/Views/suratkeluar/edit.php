@@ -1,6 +1,5 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 
 <div class="container py-4">
   <h4 class="text-white mb-4">
@@ -74,61 +73,7 @@
   </form>
 </div>
 
-    <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    flatpickr("#tanggal_surat", {
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "l, d F Y",
-      allowInput: true,
-      defaultDate: document.getElementById('tanggal_surat').value
-    });
-  });
-
-  const inputFile = document.getElementById("file_surat");
-  const previewFile = document.getElementById("filePreview");
-
-  const fileIcons = {
-    pdf: 'bi-file-earmark-pdf-fill text-danger',
-    doc: 'bi-file-earmark-word-fill text-primary',
-    docx: 'bi-file-earmark-word-fill text-primary',
-    jpg: 'bi-file-earmark-image-fill text-warning',
-    jpeg: 'bi-file-earmark-image-fill text-warning',
-    png: 'bi-file-earmark-image-fill text-warning'
-  };
-
-  inputFile.addEventListener("change", function () {
-    const file = this.files[0];
-    if (!file) {
-      previewFile.innerHTML = "";
-      return;
-    }
-
-    const ext = file.name.split('.').pop().toLowerCase();
-    const icon = fileIcons[ext] || 'bi-file-earmark-fill text-light';
-    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-    const label = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
-
-    previewFile.innerHTML = label;
-  });
-</script>
-
 <?= $this->endSection() ?>
 
-<script>
-function toggleTujuanLainnya(sel){
-  var lain = document.getElementById('tujuan_surat_lainnya');
-  if(!lain) return;
-  var v = (sel.value || '').toString().trim().toLowerCase();
-  if(v === 'lainnya'){
-    lain.style.display = '';
-    lain.required = true;
-  } else {
-    lain.style.display = 'none';
-    lain.required = false;
-  }
-}
-document.addEventListener('DOMContentLoaded', function(){
-  var sel = document.getElementById('tujuan_surat'); if(sel) toggleTujuanLainnya(sel);
-});
-</script>
+<!-- Module script for suratkeluar behaviors (flatpickr, file preview, toggle 'Lainnya') -->
+<script src="<?= base_url('js/modules/suratkeluar.js') ?>"></script>

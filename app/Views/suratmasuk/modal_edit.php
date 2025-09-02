@@ -1,5 +1,5 @@
 <!-- 📝 Modal Edit Surat Masuk -->
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+<!-- modal edit for suratmasuk -->
 
 <div class="modal fade" id="modalEditSuratMasuk" tabindex="-1" aria-labelledby="modalEditSuratMasukLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">

@@ -59,6 +59,7 @@ $totalTugas  = $totalTugas  ?? 0;
   ]) ?>
 </script>
 
-<!-- Chart init moved to public/js/index.js for modularity -->
+<!-- Dashboard module initializes chart -->
+<script src="<?= base_url('js/modules/dashboard.js') ?>"></script>
 
 <?= $this->endSection() ?>

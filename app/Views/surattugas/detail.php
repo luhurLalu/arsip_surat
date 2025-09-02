@@ -1,7 +1,7 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
 
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+<!-- rely on layout/main.php for global stylesheet -->
 
 <div class="content-wrapper">
     <div class="row-balanced">

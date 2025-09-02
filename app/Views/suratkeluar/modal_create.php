@@ -1,5 +1,5 @@
 <!-- 📝 Modal Create Surat Keluar -->
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+<!-- modal create for suratkeluar -->
 
 <div class="modal fade" id="modalCreateSuratKeluar" tabindex="-1" aria-labelledby="modalCreateSuratKeluarLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -68,61 +68,5 @@
   </div>
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Flatpickr for modal create
-  var fpCreate = flatpickr('#create_tanggal_surat', {
-    dateFormat: 'Y-m-d',
-    altInput: true,
-    altFormat: 'l, d F Y',
-    allowInput: true
-  });
-
-  // File preview
-  const inputCreateFile = document.getElementById('create_file_surat');
-  const previewCreateFile = document.getElementById('create_filePreview');
-  window.fileIcons = window.fileIcons || {
-    pdf: 'bi-file-earmark-pdf-fill text-danger',
-    doc: 'bi-file-earmark-word-fill text-primary',
-    docx: 'bi-file-earmark-word-fill text-primary',
-    jpg: 'bi-file-earmark-image-fill text-warning',
-    jpeg: 'bi-file-earmark-image-fill text-warning',
-    png: 'bi-file-earmark-image-fill text-warning'
-  };
-  if (inputCreateFile) {
-    inputCreateFile.addEventListener('change', function() {
-      const file = this.files[0];
-      if (!file) return previewCreateFile.innerHTML = '';
-      const ext = file.name.split('.').pop().toLowerCase();
-      const icon = window.fileIcons[ext] || 'bi-file-earmark-fill text-light';
-      const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-      previewCreateFile.innerHTML = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
-    });
-  }
-
-  // Toggle Lainnya (case-insensitive)
-  var tujuanSel = document.getElementById('create_tujuan_surat_keluar');
-  var tujuanLain = document.getElementById('create_tujuan_surat_lainnya_keluar');
-  function toggleCreateLainnya() {
-    if (!tujuanSel || !tujuanLain) return;
-    var v = (tujuanSel.value || '').toString().trim().toLowerCase();
-    if (v === 'lainnya') {
-      tujuanLain.style.display = '';
-      tujuanLain.required = true;
-  try { tujuanLain.focus(); } catch(e) { /* ignore */ }
-    } else {
-      tujuanLain.style.display = 'none';
-      tujuanLain.required = false;
-  tujuanLain.value = '';
-    }
-  }
-  if (tujuanSel) {
-    tujuanSel.addEventListener('change', toggleCreateLainnya);
-    toggleCreateLainnya();
-  }
-
-  // Note: previous code intercepted links to /suratkeluar/create to open this modal.
-  // That route/view was removed; modal is included directly in the index page.
-});
 <!-- Module: suratkeluar behavior loaded from centralized module -->
 <script src="<?= base_url('js/modules/suratkeluar.js') ?>"></script>

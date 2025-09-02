@@ -329,8 +329,8 @@ document.addEventListener("DOMContentLoaded", () => {
             datasets: [{
               label: 'Distribusi Surat',
               data: chartData.data,
-              // Biru untuk Masuk, Hijau untuk Keluar, Kuning untuk Tugas
-              backgroundColor: ['#42a5f5', '#ffd600', '#66bb6a'],
+              // Warna: Merah, Kuning, Biru
+              backgroundColor: ['#dc3545', '#ffc107', '#0d6efd'],
               borderColor: '#1e212d',
               borderWidth: 4
             }]

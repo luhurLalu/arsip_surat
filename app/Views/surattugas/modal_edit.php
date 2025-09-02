@@ -1,5 +1,5 @@
 <!-- 📝 Modal Edit Surat Tugas -->
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+<!-- modal edit for surattugas -->
 
 <div class="modal fade" id="modalEditSuratTugas" tabindex="-1" aria-labelledby="modalEditSuratTugasLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -79,38 +79,5 @@
   </div>
 </div>
 
-<script>
-  let flatpickrEditTugas;
-  document.addEventListener('DOMContentLoaded', function() {
-    if (window.flatpickrEditTugas) {
-      window.flatpickrEditTugas.setDate(document.getElementById('edit_tanggal_tugas').value, true);
-    }
-    flatpickrEditTugas = flatpickr("#edit_tanggal_tugas", {
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "l, d F Y",
-      allowInput: true
-    });
-    window.flatpickrEditTugas = flatpickrEditTugas;
-  });
-
-  const inputFileEditTugas = document.getElementById("edit_file_surat_tugas");
-  const previewFileEditTugas = document.getElementById("edit_filePreview_tugas");
-  window.fileIcons = window.fileIcons || {
-    pdf: 'bi-file-earmark-pdf-fill text-danger',
-    doc: 'bi-file-earmark-word-fill text-primary',
-    docx: 'bi-file-earmark-word-fill text-primary',
-    jpg: 'bi-file-earmark-image-fill text-warning',
-    jpeg: 'bi-file-earmark-image-fill text-warning',
-    png: 'bi-file-earmark-image-fill text-warning'
-  };
-  inputFileEditTugas.addEventListener("change", function () {
-    const file = this.files[0];
-    if (!file) return previewFileEditTugas.innerHTML = "";
-    const ext = file.name.split('.').pop().toLowerCase();
-    const icon = window.fileIcons[ext] || 'bi-file-earmark-fill text-light';
-    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-    previewFileEditTugas.innerHTML = `<i class=\"bi ${icon}\"></i> ${file.name} (${sizeMB} MB)`;
-  });
-<!-- Module: surattugas behavior loaded from centralized module -->
+<!-- initialization moved to public/js/modules/surattugas.js -->
 <script src="<?= base_url('js/modules/surattugas.js') ?>"></script>

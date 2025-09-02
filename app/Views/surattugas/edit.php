@@ -1,6 +1,5 @@
 <?= $this->extend('layout/main') ?>
 <?= $this->section('content') ?>
-<link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 
 <div class="modal show fade" tabindex="-1" style="display:block; background:rgba(0,0,0,0.7); z-index:1050;">
   <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -67,42 +66,7 @@
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    flatpickr("#tanggal_tugas", {
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "l, d F Y",
-      allowInput: true,
-      defaultDate: document.getElementById('tanggal_tugas').value
-    });
-  });
-
-  const inputFile = document.getElementById("file_surat");
-  const previewFile = document.getElementById("filePreview");
-
-  const fileIcons = {
-    pdf: 'bi-file-earmark-pdf-fill text-danger',
-    doc: 'bi-file-earmark-word-fill text-primary',
-    docx: 'bi-file-earmark-word-fill text-primary',
-    jpg: 'bi-file-earmark-image-fill text-warning',
-    jpeg: 'bi-file-earmark-image-fill text-warning',
-    png: 'bi-file-earmark-image-fill text-warning'
-  };
-
-  inputFile.addEventListener("change", function () {
-    const file = this.files[0];
-    if (!file) {
-      previewFile.innerHTML = "";
-      return;
-    }
-
-    const ext = file.name.split('.').pop().toLowerCase();
-    const icon = fileIcons[ext] || 'bi-file-earmark-fill text-light';
-    const sizeMB = (file.size / 1024 / 1024).toFixed(2);
-    const label = `<i class="bi ${icon}"></i> ${file.name} (${sizeMB} MB)`;
-
-    previewFile.innerHTML = label;
-  });
-</script>
 <?= $this->endSection() ?>
+
+<!-- Module script for surattugas behaviors -->
+<script src="<?= base_url('js/modules/surattugas.js') ?>"></script>
