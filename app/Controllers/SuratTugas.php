@@ -19,10 +19,7 @@ class SuratTugas extends BaseController
         return view('surattugas/index', $data);
     }
 
-    public function create()
-    {
-        return view('surattugas/create');
-    }
+    // create() removed: creation handled via modal in index view
 
     public function store()
     {

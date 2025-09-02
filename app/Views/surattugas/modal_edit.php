@@ -20,7 +20,7 @@
               <input type="text" name="nomor_surat" id="edit_nomor_surat_tugas" class="form-control" readonly required>
             </div>
             <div class="col-md-6">
-              <label for="edit_tujuan_tugas" class="form-label">Asal Surat</label>
+              <label for="edit_tujuan_tugas" class="form-label">Pembuat Surat</label>
               <input type="text" name="tujuan" id="edit_tujuan_tugas" class="form-control text-uppercase" required value="<?= isset($surat['tujuan']) ? esc($surat['tujuan']) : '' ?>">
             </div>
           </div>
@@ -63,23 +63,7 @@
                   <option value="Lainnya" <?= $isLainnya ? 'selected' : '' ?>>Lainnya</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= $isLainnya ? $surat['tujuan_surat'] : '' ?>">
-                <script>
-                document.addEventListener('DOMContentLoaded', function() {
-                  var tujuanSelect = document.getElementById('edit_tujuan_surat');
-                  var tujuanLainnya = document.getElementById('edit_tujuan_surat_lainnya');
-                  function toggleLainnya() {
-                    if (tujuanSelect.value === 'Lainnya') {
-                      tujuanLainnya.style.display = '';
-                      tujuanLainnya.required = true;
-                    } else {
-                      tujuanLainnya.style.display = 'none';
-                      tujuanLainnya.required = false;
-                    }
-                  }
-                  tujuanSelect.addEventListener('change', toggleLainnya);
-                  toggleLainnya();
-                });
-                </script>
+                <!-- Module script moved to public/js/modules/surattugas.js -->
               </div>
             </div>
           </div>
@@ -128,4 +112,5 @@
     const sizeMB = (file.size / 1024 / 1024).toFixed(2);
     previewFileEditTugas.innerHTML = `<i class=\"bi ${icon}\"></i> ${file.name} (${sizeMB} MB)`;
   });
-</script>
+<!-- Module: surattugas behavior loaded from centralized module -->
+<script src="<?= base_url('js/modules/surattugas.js') ?>"></script>

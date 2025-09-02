@@ -41,8 +41,8 @@
                 <div id="create_filePreview" class="mt-2 text-info small"></div>
               </div>
               <div class="col-md-6">
-                <label for="create_tujuan_surat" class="form-label">Tujuan Surat</label>
-                <select name="tujuan_surat" id="create_tujuan_surat" class="form-select text-uppercase" required>
+                <label for="create_tujuan_surat_keluar" class="form-label">Tujuan Surat</label>
+                <select name="tujuan_surat" id="create_tujuan_surat_keluar" class="form-select text-uppercase" required>
                   <option value="">- Pilih Tujuan Surat -</option>
                   <option value="KEPALA KANTOR">KEPALA KANTOR</option>
                   <option value="KASUBBAG TU">KASUBBAG TU</option>
@@ -52,7 +52,7 @@
                   <option value="PENYELENGGARA HAJI">PENYELENGGARA HAJI</option>
                   <option value="LAINNYA">LAINNYA</option>
                 </select>
-                <input type="text" name="tujuan_surat_lainnya" id="create_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= old('tujuan_surat_lainnya') ?>">
+                <input type="text" name="tujuan_surat_lainnya" id="create_tujuan_surat_lainnya_keluar" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= old('tujuan_surat_lainnya') ?>">
               </div>
             </div>
           </div>
@@ -101,17 +101,19 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Toggle Lainnya (case-insensitive)
-  var tujuanSel = document.getElementById('create_tujuan_surat');
-  var tujuanLain = document.getElementById('create_tujuan_surat_lainnya');
+  var tujuanSel = document.getElementById('create_tujuan_surat_keluar');
+  var tujuanLain = document.getElementById('create_tujuan_surat_lainnya_keluar');
   function toggleCreateLainnya() {
     if (!tujuanSel || !tujuanLain) return;
     var v = (tujuanSel.value || '').toString().trim().toLowerCase();
     if (v === 'lainnya') {
       tujuanLain.style.display = '';
       tujuanLain.required = true;
+  try { tujuanLain.focus(); } catch(e) { /* ignore */ }
     } else {
       tujuanLain.style.display = 'none';
       tujuanLain.required = false;
+  tujuanLain.value = '';
     }
   }
   if (tujuanSel) {
@@ -119,13 +121,8 @@ document.addEventListener('DOMContentLoaded', function() {
     toggleCreateLainnya();
   }
 
-  // If there is a nav/link to the create page, open modal instead
-  document.querySelectorAll('a[href$="/suratkeluar/create"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      var m = new bootstrap.Modal(document.getElementById('modalCreateSuratKeluar'));
-      m.show();
-    });
-  });
+  // Note: previous code intercepted links to /suratkeluar/create to open this modal.
+  // That route/view was removed; modal is included directly in the index page.
 });
-</script>
+<!-- Module: suratkeluar behavior loaded from centralized module -->
+<script src="<?= base_url('js/modules/suratkeluar.js') ?>"></script>

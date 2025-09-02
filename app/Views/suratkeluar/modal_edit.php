@@ -66,31 +66,11 @@
                   <option value="LAINNYA" <?= $isLainnya ? 'selected' : '' ?>>LAINNYA</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= $isLainnya ? $surat['tujuan_surat'] : '' ?>">
-                <script>
-                  document.addEventListener('DOMContentLoaded', function() {
-                    var tujuanSelect = document.getElementById('edit_tujuan_surat');
-                    var tujuanLainnya = document.getElementById('edit_tujuan_surat_lainnya');
-
-                    function toggleLainnya() {
-                      if (!tujuanLainnya || !tujuanSelect) return;
-                      var v = (tujuanSelect.value || '').toString().trim().toLowerCase();
-                      if (v === 'lainnya') {
-                        tujuanLainnya.style.display = '';
-                        tujuanLainnya.required = true;
-                      } else {
-                        tujuanLainnya.style.display = 'none';
-                        tujuanLainnya.required = false;
-                      }
-                    }
-                    if(tujuanSelect) tujuanSelect.addEventListener('change', toggleLainnya);
-                    toggleLainnya();
-                  });
-                </script>
-                      // Datepicker initialization is handled in client JS. The edit modal
-                      // will receive the selected date value from the edit button dataset
-                      // via the central JS in public/js/index.js, so no inline JS is needed here.
+                <!-- Module script moved to public/js/modules/suratkeluar.js -->
               </div>
             </div>
+            <!-- Module: suratkeluar behavior loaded from centralized module -->
+            <script src="<?= base_url('js/modules/suratkeluar.js') ?>"></script>
           </div>
         </div>
         <div class="modal-footer border-top pt-3">

@@ -38,10 +38,7 @@ class SuratMasuk extends BaseController
 
 
 
-    public function create()
-    {
-        return view('suratmasuk/create');
-    }
+    // create() removed: creation handled via modal in index view
     public function store()
     {
         $validation = \Config\Services::validation();

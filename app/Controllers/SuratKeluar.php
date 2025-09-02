@@ -23,7 +23,9 @@ class SuratKeluar extends BaseController
     // ➕ Form tambah
     public function create()
     {
-        return view('suratkeluar/create');
+    // View `suratkeluar/create` removed — UI uses a modal from index.
+    // Redirect to index to keep the route safe-to-call.
+    return redirect()->to('suratkeluar');
     }
 
     // ✅ Simpan surat keluar baru
@@ -39,9 +41,6 @@ class SuratKeluar extends BaseController
             'perihal'        => 'required',
             'file_surat'     => 'uploaded[file_surat]|max_size[file_surat,2048]|ext_in[file_surat,pdf,jpg,jpeg,png]'
         ];
-        if (!$this->validate($rules)) {
-            return redirect()->back()->withInput()->with('error', $validation->listErrors());
-        }
 
         // Validasi nomor surat unik
         $nomorSurat = $this->request->getPost('nomor_surat');

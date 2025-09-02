@@ -55,6 +55,7 @@
                     <button type="button" class="btn btn-warning btn-sm text-dark btn-edit-surattugas"
                       data-id="<?= $surat['id'] ?>"
                       data-nomor="<?= esc($surat['nomor_surat']) ?>"
+                      data-asal="<?= esc($surat['tujuan'] ?? '-') ?>"
                       data-tujuan="<?= esc($surat['tujuan_surat'] ?? '-') ?>"
                       data-tanggal="<?= esc($surat['tanggal_tugas']) ?>"
                       data-perihal="<?= esc($surat['perihal']) ?>"

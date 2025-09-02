@@ -64,28 +64,12 @@
                   <option value="Lainnya">Lainnya</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="edit_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;">
-                <script>
-                  document.addEventListener('DOMContentLoaded', function() {
-                    var tujuanSelect = document.getElementById('edit_tujuan_surat');
-                    var tujuanLainnya = document.getElementById('edit_tujuan_surat_lainnya');
-
-                    function toggleLainnya() {
-                      if (tujuanSelect.value === 'Lainnya') {
-                        tujuanLainnya.style.display = '';
-                        tujuanLainnya.required = true;
-                      } else {
-                        tujuanLainnya.style.display = 'none';
-                        tujuanLainnya.required = false;
-                        tujuanLainnya.value = '';
-                      }
-                    }
-                    tujuanSelect.addEventListener('change', toggleLainnya);
-                    toggleLainnya(); // initial state
-                  });
-                </script>
+                <!-- Module script moved to public/js/modules/suratmasuk.js -->
               </div>
             </div>
           </div>
+              <!-- Module: suratmasuk behavior loaded from centralized module -->
+              <script src="<?= base_url('js/modules/suratmasuk.js') ?>"></script>
         </div>
         <div class="modal-footer border-top pt-3">
           <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>

@@ -2,19 +2,7 @@
 <html lang="en">
 
 <head>
-  <style>
-    /* Dropdown submenu support for Bootstrap 5 */
-    .dropdown-submenu {
-      position: relative;
-    }
-    .dropdown-submenu > .dropdown-menu {
-      top: 0;
-      right: 100%;
-      left: auto;
-      margin-top: -0.25rem;
-      margin-right: 0.1rem;
-    }
-  </style>
+  <link rel="stylesheet" href="<?= base_url('css/inline.css') ?>">
   <meta charset="UTF-8">
   <title>SI-MASE | KEMENAG KLU<?= $this->renderSection('title') ? ' | ' . $this->renderSection('title') : '' ?></title>
 
@@ -176,39 +164,7 @@
   <script src="<?= base_url('js/index.js') ?>"></script>
   <!-- Shared client logic for archive listings (after index.js and after Bootstrap) -->
   <script src="<?= base_url('js/archive.shared.js') ?>" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Enable Bootstrap tooltips
-      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-      tooltipTriggerList.forEach(function(el) {
-        new bootstrap.Tooltip(el, { animation: true, html: false });
-      });
-      // Enable dropdown submenu for Cleanup
-      var dropdownSubmenus = document.querySelectorAll('.dropdown-submenu');
-      dropdownSubmenus.forEach(function (submenu) {
-        submenu.addEventListener('mouseenter', function () {
-          var menu = submenu.querySelector('.dropdown-menu');
-          if (menu) menu.classList.add('show');
-        });
-        submenu.addEventListener('mouseleave', function () {
-          var menu = submenu.querySelector('.dropdown-menu');
-          if (menu) menu.classList.remove('show');
-        });
-      });
-    });
-  </script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      // Enable Bootstrap tooltips
-      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-      tooltipTriggerList.forEach(function(el) {
-        new bootstrap.Tooltip(el, {
-          animation: true,
-          html: false
-        });
-      });
-    });
-  </script>
+  <script src="<?= base_url('js/inline.js') ?>" defer></script>
   <!-- Section for page-specific scripts -->
   <?= $this->renderSection('scripts') ?>
   

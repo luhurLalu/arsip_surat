@@ -64,25 +64,7 @@
                   <option value="Lainnya">Lainnya</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="create_tujuan_surat_lainnya" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= old('tujuan_surat_lainnya') ?>">
-                <script>
-                  document.addEventListener('DOMContentLoaded', function() {
-                    var tujuanSelect = document.getElementById('create_tujuan_surat');
-                    var tujuanLainnya = document.getElementById('create_tujuan_surat_lainnya');
-                    function toggleLainnya() {
-                      var v = (tujuanSelect.value||'').toString().trim().toLowerCase();
-                      if (v === 'lainnya') {
-                        tujuanLainnya.style.display = '';
-                        tujuanLainnya.required = true;
-                      } else {
-                        tujuanLainnya.style.display = 'none';
-                        tujuanLainnya.required = false;
-                        tujuanLainnya.value = '';
-                      }
-                    }
-                    tujuanSelect.addEventListener('change', toggleLainnya);
-                    toggleLainnya();
-                  });
-                </script>
+                <!-- Module script moved to public/js/modules/suratmasuk.js -->
               </div>
             </div>
           </div>
@@ -216,9 +198,5 @@ document.getElementById('modalCreateSuratMasuk')?.addEventListener('shown.bs.mod
   var inpf = modal.querySelector('#create_file_surat_masuk'); if(inpf) inpf.addEventListener('change', function(){ var f=this.files[0]; var preview = modal.querySelector('#create_filePreview_masuk'); if(preview) preview.innerHTML = f ? f.name : ''; });
 });
 
-// If navbar link to create page exists, intercept and open modal instead
-document.addEventListener('DOMContentLoaded', function(){
-  var navCreate = document.querySelector('a[href="<?= base_url('suratmasuk/create') ?>"]');
-  if(navCreate){ navCreate.addEventListener('click', function(e){ e.preventDefault(); var m = document.getElementById('modalCreateSuratMasuk'); if(m) bootstrap.Modal.getOrCreateInstance(m).show(); }); }
-});
-</script>
+<!-- Module: suratmasuk behavior loaded from centralized module -->
+<script src="<?= base_url('js/modules/suratmasuk.js') ?>"></script>

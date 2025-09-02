@@ -13,15 +13,6 @@
         <i class="bi bi-exclamation-triangle-fill me-2"></i>
         <?= session()->getFlashdata('error') ?>
       </div>
-      <script>
-        setTimeout(function() {
-          const alert = document.getElementById('loginErrorAlert');
-          if(alert) {
-            alert.classList.add('animate__fadeOutUp');
-            setTimeout(() => alert.style.display = 'none', 800);
-          }
-        }, 2200);
-      </script>
     <?php endif; ?>
     <?php if (session()->getFlashdata('success')): ?>
       <div class="alert alert-success py-2 mb-2">
@@ -45,32 +36,8 @@
     </form>
   </div>
 </div>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const toggle = document.getElementById('togglePassword');
-    const input = document.getElementById('password');
-    const icon = document.getElementById('iconPassword');
-    if(toggle && input && icon) {
-      // Show password on hold (mouse/touch)
-      const show = () => {
-        input.type = 'text';
-        icon.classList.remove('bi-eye-slash');
-        icon.classList.add('bi-eye');
-      };
-      const hide = () => {
-        input.type = 'password';
-        icon.classList.remove('bi-eye');
-        icon.classList.add('bi-eye-slash');
-      };
-      toggle.addEventListener('mousedown', show);
-      toggle.addEventListener('touchstart', show);
-      toggle.addEventListener('mouseup', hide);
-      toggle.addEventListener('mouseleave', hide);
-      toggle.addEventListener('touchend', hide);
-      toggle.addEventListener('touchcancel', hide);
-    }
-  });
-</script>
+<!-- Module: auth behavior loaded from centralized module -->
+<script src="<?= base_url('js/modules/auth.js') ?>"></script>
 <!-- Animasi Alert: animate.css CDN -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 <?= $this->endSection() ?>

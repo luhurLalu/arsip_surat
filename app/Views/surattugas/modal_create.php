@@ -107,8 +107,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   if (sel) { sel.addEventListener('change', toggleLainnya); toggleLainnya(); }
 
-  document.querySelectorAll('a[href$="/surattugas/create"]').forEach(function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); var m = new bootstrap.Modal(document.getElementById('modalCreateSuratTugas')); m.show(); });
-  });
+  // Interceptor for /surattugas/create removed — modal is included directly in index
 });
-</script>
+<!-- Module: surattugas behavior loaded from centralized module -->
+<script src="<?= base_url('js/modules/surattugas.js') ?>"></script>

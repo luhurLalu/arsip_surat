@@ -3,10 +3,7 @@
   max-width: 1140px !important;
   width: 100%;
 }
-/* Modal XL agar lebar sama dengan container Bootstrap (1140px) */
-.modal-xl {
-  max-width: 1140px;
-}
+/* (duplicate .modal-xl removed) */
 
 
 /* --- Navbar Active Underline --- */
@@ -266,6 +263,43 @@ iframe {
 .info-zone dd {
   margin-bottom: 1rem;
   color: #f1f1f1;
+}
+
+/* Detail label styling: fixed width, muted color, and icon spacing */
+.info-zone dt.label-fixed {
+  width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cfd8dc;
+  /* align label text (and colon) to the right so all colons line up */
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 12px;
+}
+.info-zone dt.label-fixed i {
+  margin-right: 8px;
+  color: #81d4fa;
+  flex: 0 0 auto;
+}
+.info-zone dd.label-value {
+  display: block;
+  margin-left: 0;
+  padding-left: 12px;
+  width: calc(100% - 180px);
+}
+
+/* Small screens: stack labels and values for readability */
+@media (max-width: 768px) {
+  .info-zone dt.label-fixed {
+    display: block;
+    text-align: left;
+    padding-right: 0;
+    margin-bottom: 0.25rem;
+  }
+  .info-zone dt.label-fixed i { margin-right: 8px; }
+  .info-zone dd.label-value { width: 100%; padding-left: 0; }
 }
 
 /* TATA LETAK KARTU */
