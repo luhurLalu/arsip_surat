@@ -1,14 +1,25 @@
+/* ----------------------
+   Theme variables
+   ---------------------- */
+:root {
+  --accent: #81d4fa;
+  --accent-2: #1976d2;
+  --primary: #2196f3;
+  --bg: #121622;
+  --card-bg: #1e212d;
+  --muted: #b0bec5;
+  --tooltip-bg: #64b5f6;
+}
+
 /* Modal XL agar lebar sama dengan container Bootstrap (1140px) */
 .modal-xl {
   max-width: 1140px !important;
   width: 100%;
 }
-/* (duplicate .modal-xl removed) */
-
 
 /* --- Navbar Active Underline --- */
 .nav-link.active-underline {
-  color: #81d4fa !important;
+  color: var(--accent) !important;
 }
 
 /* Navbar animated underline effect - improved for visibility and animation */
@@ -27,7 +38,7 @@
   right: 10%;
   bottom: -4px;
   height: 3px;
-  background: linear-gradient(90deg, #81d4fa 0%, #1976d2 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
   border-radius: 2px;
   transform: scaleX(0);
   transition: transform 0.35s cubic-bezier(.4,0,.2,1), opacity 0.2s;
@@ -46,7 +57,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #2196f3;
+  color: var(--primary);
   text-shadow:
     0 1px 0 #fff,
     0 2px 4px rgba(33,150,243,0.10);
@@ -63,7 +74,7 @@ body.dashboard-page {
 }
 
 .dashboard-card {
-  background-color: #1e212d;
+  background-color: var(--card-bg);
   border: 1px solid #2b2f3c;
   border-radius: 10px;
   color: white;
@@ -130,7 +141,7 @@ body.dashboard-page {
 .desc-box h5 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
-  color: #81d4fa;
+  color: var(--accent);
 }
 .desc-box .value {
   font-size: 1.4rem;
@@ -148,29 +159,26 @@ canvas#chartSurat {
 }
 /* Efek transisi baris saat muncul atau disembunyikan (dipindahkan dari app/Views/js/index.php) */
 tr.paginated {
-    transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 tr.paginated[data-visible="false"] {
-    opacity: 0;
-    transform: scale(0.98);
+  opacity: 0;
+  transform: scale(0.98);
 }
 
 tr.paginated[data-visible="true"] {
-    opacity: 1;
-    transform: scale(1);
+  opacity: 1;
+  transform: scale(1);
 }
 /* 🌙 DETAIL SURAT MASUK - DARK UI STYLE */
 
-/* RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Scoped reset (avoid overriding third-party libs globally) */
+:root, html, body { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
 
 html, body {
-  background-color: #121622;
+  background-color: var(--bg);
   color: #f1f1f1;
   font-family: 'Segoe UI', sans-serif;
   scroll-behavior: smooth;
@@ -355,8 +363,9 @@ iframe {
 }
 
 /* FORM STYLES */
-input[type="text"],
-textarea {
+/* Scoped uppercase utility: apply only when intentional by adding .form-uppercase */
+.form-uppercase input[type="text"],
+.form-uppercase textarea {
   text-transform: uppercase;
 }
 
@@ -385,7 +394,7 @@ textarea {
 
 /* FILE PREVIEW */
 #filePreview {
-  color: #0dcaf0;
+  color: var(--primary);
   font-size: 0.95rem;
   margin-top: 0.5rem;
   display: flex;
@@ -419,20 +428,16 @@ textarea {
   text-transform: uppercase;
 }
 
-/* --- Surat Masuk Table Columns --- */
-.col-no { width: 48px; }
-.col-nomor { width: 180px; max-width: 180px; }
-.col-pengirim { width: 200px; max-width: 200px; }
-.col-tanggal { width: 140px; max-width:140px; }
-.col-perihal { width: 220px; max-width: 220px; }
-.col-aksi { width: 160px; max-width: 160px; }
 
-/* --- Surat Keluar Table Columns --- */
-.col-no { width: 40px; }
-.col-nomor { width: 160px; max-width: 160px; }
-.col-tujuan { width: 180px; max-width: 180px; }
-.col-tanggal { width: 140px; }
-.col-perihal { width: 180px; max-width: 180px; }
+/* ----------------------
+  Table column widths (single source of truth)
+  Adjust specific tables by scoping with #suratTable if needed
+  ---------------------- */
+.col-no { width: 65px; max-width: 65px; }
+.col-nomor { width: 180px; max-width: 180px; }
+.col-pengirim, .col-tujuan { width: 180px; max-width: 180px; }
+.col-tanggal, .col-tgl-disposisi { width: 140px; max-width: 140px; }
+.col-perihal { width: 220px; max-width: 220px; }
 .col-aksi { width: 220px; max-width: 220px; }
 
 /* Make table wider by default so action buttons can fit on one line */
@@ -492,9 +497,7 @@ textarea {
   white-space: nowrap;
 }
 
-/* Adjust Surat Masuk table column widths specifically:
-  - Make Tgl Disposisi same width as Tgl Terima
-  - Allocate the freed space to the No column so it appears wider */
+/* If specific adjustments are needed for surat table, scope them here */
 #suratTable .col-tgl-disposisi { width: 120px; max-width: 120px; }
 #suratTable .col-tanggal { width: 114px; max-width: 114px; }
 #suratTable .col-tujuan { width: 171px; max-width: 171px; }
@@ -504,7 +507,7 @@ textarea {
 
 /* ✨ Tooltip Custom Style */
 .tooltip-inner {
-  background-color: #64b5f6;
+  background-color: var(--tooltip-bg);
   color: #121622;
   font-size: 0.8rem;
   padding: 6px 10px;
@@ -513,38 +516,17 @@ textarea {
   text-align: center;
 }
 
-.tooltip.bs-tooltip-top .tooltip-arrow {
-  border-top-color: #64b5f6;
-}
-.tooltip.bs-tooltip-bottom .tooltip-arrow {
-  border-bottom-color: #64b5f6;
-}
-.tooltip.bs-tooltip-start .tooltip-arrow {
-  border-left-color: #64b5f6;
-}
-.tooltip.bs-tooltip-end .tooltip-arrow {
-  border-right-color: #64b5f6;
-}
+.tooltip.bs-tooltip-top .tooltip-arrow { border-top-color: var(--tooltip-bg); }
+.tooltip.bs-tooltip-bottom .tooltip-arrow { border-bottom-color: var(--tooltip-bg); }
+.tooltip.bs-tooltip-start .tooltip-arrow { border-left-color: var(--tooltip-bg); }
+.tooltip.bs-tooltip-end .tooltip-arrow { border-right-color: var(--tooltip-bg); }
 
-/* --- Tambahan untuk modal Bootstrap agar tampil penuh dan tidak overlap --- */
-.modal-backdrop.show {
-  z-index: 1050 !important;
-}
-.modal.show {
-  z-index: 1060 !important;
-}
-body.modal-open {
-  overflow: hidden !important;
-}
-.modal.fade[data-bs-backdrop],
-.modal.fade {
-  z-index: 2000 !important;
-}
-.modal-backdrop.show {
-  z-index: 1990 !important;
-}
+/* --- Modal z-index (single source) --- */
+.modal-backdrop.show { z-index: 1990 !important; }
+.modal.show { z-index: 2000 !important; }
+body.modal-open { overflow: hidden !important; }
 
-/* --- Tambahan dari detail.php (row/card/preview-zone) --- */
+/* Detail page layout (single, consolidated) */
 .content-wrapper {
   padding-block: 32px;
   display: flex;
@@ -577,32 +559,10 @@ body.modal-open {
   align-items: center;
 }
 
-.preview-zone img {
-  max-width: 100%;
-  max-height: 360px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-}
+.preview-zone img { max-width: 100%; max-height: 360px; object-fit: contain; display: block; margin: 0 auto; }
 
-iframe {
-  width: 100%;
-  height: 360px;
-  border: none;
-}
+iframe { width: 100%; height: 360px; border: none; }
 
-.info-zone {
-  padding: 1.5rem;
-  flex-grow: 1;
-}
+.info-zone { padding: 1.5rem; flex-grow: 1; }
 
-@keyframes popIn {
-  0% {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }

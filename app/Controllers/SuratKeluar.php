@@ -16,7 +16,9 @@ class SuratKeluar extends BaseController
     // 📄 Tampilkan semua surat keluar
     public function index()
     {
-        $data['suratkeluar'] = $this->suratKeluar->orderBy('tanggal_kirim', 'DESC')->findAll();
+    $perPage = 25;
+    $data['suratkeluar'] = $this->suratKeluar->orderBy('tanggal_kirim', 'DESC')->paginate($perPage);
+    $data['pager'] = $this->suratKeluar->pager;
         return view('suratkeluar/index', $data);
     }
 
@@ -31,6 +33,7 @@ class SuratKeluar extends BaseController
     // ✅ Simpan surat keluar baru
     public function store()
     {
+    $this->checkRole(['admin','staff']);
         $validation = \Config\Services::validation();
         $rules = [
             'nomor_surat'    => 'required',
@@ -88,6 +91,7 @@ class SuratKeluar extends BaseController
     // 🔁 Update surat keluar
     public function update($id)
     {
+    $this->checkRole(['admin','staff']);
         $rules = [
             'nomor_surat'   => 'required',
             'tujuan_surat'  => 'required',
@@ -126,6 +130,7 @@ class SuratKeluar extends BaseController
     // ❌ Hapus surat keluar
     public function delete($id)
     {
+    $this->checkRole(['admin','staff']);
         $surat = $this->suratKeluar->find($id);
         if ($surat) {
             if ($surat['file_surat'] && file_exists('uploads/suratkeluar/' . $surat['file_surat'])) {
@@ -138,8 +143,9 @@ class SuratKeluar extends BaseController
     }
     public function cleanup()
     {
-        $files = scandir('uploads/suratkeluar/');
-        $dataFileSurat = array_column($this->suratKeluar->findAll(), 'file_surat');
+    $files = scandir('uploads/suratkeluar/');
+    // Only fetch the single column we need to reduce memory usage.
+    $dataFileSurat = $this->suratKeluar->select('file_surat')->findColumn('file_surat');
 
         foreach ($files as $file) {
             if ($file === '.' || $file === '..') continue;
@@ -154,6 +160,7 @@ class SuratKeluar extends BaseController
     // Bulk delete Surat Keluar 
     public function bulkdelete()
     {
+    $this->checkRole(['admin','staff']);
         $ids = $this->request->getPost('ids');
         if (!$ids || !is_array($ids)) {
             return redirect()->to('suratkeluar')->with('error', 'Tidak ada data yang dipilih.');

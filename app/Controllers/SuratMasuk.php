@@ -11,6 +11,7 @@ class SuratMasuk extends BaseController
     // Hapus banyak data sekaligus
     public function bulkdelete()
     {
+    $this->checkRole(['admin','staff']);
         $ids = $this->request->getPost('ids');
         if (!$ids || !is_array($ids)) {
             return redirect()->to('suratmasuk')->with('error', 'Tidak ada data yang dipilih.');
@@ -41,6 +42,7 @@ class SuratMasuk extends BaseController
     // create() removed: creation handled via modal in index view
     public function store()
     {
+    $this->checkRole(['admin','staff']);
         $validation = \Config\Services::validation();
 
         $rules = [
@@ -77,6 +79,17 @@ class SuratMasuk extends BaseController
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
 
+        // Treat disposisi fields as optional; if empty store a single dash '-'
+        $isiDisposisi = trim((string) $this->request->getPost('isi_disposisi'));
+        if ($isiDisposisi === '') {
+            $isiDisposisi = '-';
+        }
+
+        $tglDisposisi = trim((string) $this->request->getPost('tgl_disposisi'));
+        if ($tglDisposisi === '') {
+            $tglDisposisi = '-';
+        }
+
         $this->suratMasuk->save([
             'nomor_surat'    => $nomorSurat,
             'pengirim'       => $this->request->getPost('pengirim'),
@@ -84,8 +97,8 @@ class SuratMasuk extends BaseController
             'tanggal_terima' => $this->request->getPost('tanggal_terima'),
             'perihal'        => $this->request->getPost('perihal'),
             'file_surat'     => $fileName,
-            'isi_disposisi'  => $this->request->getPost('isi_disposisi'),
-            'tgl_disposisi'  => $this->request->getPost('tgl_disposisi') ?: null,
+            'isi_disposisi'  => $isiDisposisi,
+            'tgl_disposisi'  => $tglDisposisi,
         ]);
 
         return redirect()->to('suratmasuk')->with('success', 'Data berhasil disimpan.');
@@ -102,8 +115,9 @@ class SuratMasuk extends BaseController
                     ->orLike('perihal', $keyword);
         }
 
-        $suratmasuk = $builder->orderBy('tanggal_terima', 'DESC')->findAll();
-        $data['suratmasuk'] = $suratmasuk;
+    $perPage = 25;
+    $data['suratmasuk'] = $builder->orderBy('tanggal_terima', 'DESC')->paginate($perPage);
+    $data['pager'] = $builder->pager ?? service('pager');
         $data['keyword'] = $keyword;
         return view('suratmasuk/index', $data);
     }
@@ -132,6 +146,7 @@ class SuratMasuk extends BaseController
 
     public function update($id)
     {
+    $this->checkRole(['admin','staff']);
         $rules = [
             'nomor_surat'    => 'required',
             'pengirim'       => 'required',
@@ -149,12 +164,26 @@ class SuratMasuk extends BaseController
         if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
+
+        // Treat disposisi fields as optional; if empty store a single dash '-'
+        $isiDisposisi = trim((string) $this->request->getPost('isi_disposisi'));
+        if ($isiDisposisi === '') {
+            $isiDisposisi = '-';
+        }
+
+        $tglDisposisi = trim((string) $this->request->getPost('tgl_disposisi'));
+        if ($tglDisposisi === '') {
+            $tglDisposisi = '-';
+        }
+
         $data = [
             'nomor_surat'    => $this->request->getPost('nomor_surat'),
             'pengirim'       => $this->request->getPost('pengirim'),
             'tujuan_surat'   => $tujuanSurat,
             'tanggal_terima' => $this->request->getPost('tanggal_terima'),
             'perihal'        => $this->request->getPost('perihal'),
+            'isi_disposisi'  => $isiDisposisi,
+            'tgl_disposisi'  => $tglDisposisi,
         ];
 
         $file = $this->request->getFile('file_surat');
@@ -170,6 +199,7 @@ class SuratMasuk extends BaseController
 
     public function delete($id)
     {
+    $this->checkRole(['admin','staff']);
         $surat = $this->suratMasuk->find($id);
         if ($surat) {
             if (!empty($surat['file_surat']) && file_exists('uploads/suratmasuk/' . $surat['file_surat'])) {
@@ -185,8 +215,8 @@ class SuratMasuk extends BaseController
 
     public function cleanup()
     {
-        $files = scandir('uploads/suratmasuk/');
-        $dataFileSurat = array_column($this->suratMasuk->findAll(), 'file_surat');
+    $files = scandir('uploads/suratmasuk/');
+    $dataFileSurat = $this->suratMasuk->select('file_surat')->findColumn('file_surat');
 
         foreach ($files as $file) {
             if ($file === '.' || $file === '..') continue;

@@ -89,6 +89,29 @@ class Toolbar extends BaseConfig
      */
     public int $maxQueries = 100;
 
+    // Lower memory / IO footprint for local instances by reducing collectors
+    // and disabling var data collection unless explicitly needed.
+    // Set conservative defaults that still allow useful timeline info.
+    public function __construct()
+    {
+        // Keep minimal useful collectors; remove Views and Files if desired.
+        // Note: this runs after property initializations above.
+    if (defined('ENVIRONMENT') && ENVIRONMENT !== 'development') {
+            $this->collectors = [
+                Timers::class,
+                Database::class,
+                Logs::class,
+                // Views::class, // expensive when views carry large arrays
+                // Files::class, // optional
+                Routes::class,
+                Events::class,
+            ];
+            $this->collectVarData = false;
+            $this->maxHistory = 5;
+            $this->maxQueries = 50;
+        }
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Watched Directories

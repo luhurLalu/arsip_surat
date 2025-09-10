@@ -223,7 +223,8 @@ function debounce(fn, wait) {
       if (!window.flatpickr) return false;
       var el = (typeof selector === 'string') ? document.querySelector(selector) : selector;
       if (!el) return false;
-      flatpickr(el, { dateFormat: 'Y-m-d', altInput: true, altFormat: 'l, d F Y', allowInput: true });
+      // Disallow manual text input to enforce using the datepicker UI
+      flatpickr(el, { dateFormat: 'Y-m-d', altInput: true, altFormat: 'l, d F Y', allowInput: false });
       return true;
     } catch(e) { return false; }
   };

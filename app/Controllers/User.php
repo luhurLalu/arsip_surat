@@ -17,8 +17,10 @@ class User extends BaseController
     public function index()
     {
         $this->checkRole(['admin']); // hanya admin boleh melihat daftar pengguna
-        $data['users'] = $this->userModel->findAll();
-        return view('user/index', $data);
+    $perPage = 25;
+    $data['users'] = $this->userModel->orderBy('nama','ASC')->paginate($perPage);
+    $data['pager'] = $this->userModel->pager;
+    return view('user/index', $data);
     }
 
     public function create()

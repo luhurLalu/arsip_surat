@@ -40,9 +40,13 @@
             <table class="table table-dark table-bordered table-hover align-middle" id="suratTable">
                 <thead class="table-light text-center">
                     <tr>
+                        <?php if (session()->get('role') !== 'viewer'): ?>
                         <th class="col-check" style="width:32px;padding:0;vertical-align:middle;">
                             <input type="checkbox" id="selectAllKeluar" class="form-check-input m-0" style="width:18px;height:18px;background-color:#fff;border:2px solid #888;box-shadow:0 0 2px #000;">
                         </th>
+                        <?php else: ?>
+                        <th class="col-check" style="width:32px;padding:0;vertical-align:middle;">&nbsp;</th>
+                        <?php endif; ?>
                         <th class="col-no">No</th>
                         <th class="col-nomor">Nomor Surat</th>
                         <th class="col-pengirim">Pembuat Surat</th>
@@ -53,6 +57,7 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <?php if (!empty($suratkeluar) && is_array($suratkeluar)): ?>
                     <?php
                     usort($suratkeluar, fn($a, $b) => strtotime($b['tanggal_kirim']) <=> strtotime($a['tanggal_kirim']));
                     $no = 1;
@@ -82,6 +87,7 @@
                             <td class="text-center text-nowrap">
                                 <div class="action-btn-group justify-content-center">
                                     <a href="<?= base_url('suratkeluar/detail/' . $s['id']) ?>" class="btn btn-info btn-sm text-white"><i class="bi bi-eye-fill"></i></a>
+                                    <?php if (session()->get('role') !== 'viewer'): ?>
                                     <a href="#" class="btn btn-warning btn-sm text-dark btn-edit-suratkeluar"
                                         data-id="<?= $s['id'] ?>"
                                         data-nomor="<?= esc($s['nomor_surat']) ?>"
@@ -101,10 +107,18 @@
     data-action="<?= base_url('suratkeluar/delete/' . $s['id']) ?>">
     <i class="bi bi-trash-fill"></i>
 </button>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>
                     <?php endforeach ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                <div class="alert alert-warning mb-0">Data surat keluar kosong.</div>
+                            </td>
+                        </tr>
+                    <?php endif ?>
                 </tbody>
             </table>
         </form>

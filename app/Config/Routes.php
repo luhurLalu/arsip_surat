@@ -39,6 +39,9 @@ $routes->post('surattugas/delete/(:num)','SuratTugas::delete/$1');
 $routes->post('surattugas/bulkdelete', 'SuratTugas::bulkdelete');
 $routes->get('surattugas/cleanup', 'SuratTugas::cleanup');
 // Routes untuk User
+$routes->get('user', 'User::index');
+$routes->get('user/create', 'User::create');
+$routes->post('user/store', 'User::store');
 $routes->get('user/edit/(:num)', 'User::edit/$1');
 // Routes untuk mengupdate user
 $routes->post('user/update/(:num)', 'User::update/$1');

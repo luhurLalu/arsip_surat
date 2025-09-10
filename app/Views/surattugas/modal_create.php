@@ -18,13 +18,13 @@
               <input type="text" name="nomor_surat" id="create_nomor_surat_tugas" class="form-control" required value="<?= old('nomor_surat') ?>">
             </div>
             <div class="col-md-6">
-              <label for="create_tujuan_tugas" class="form-label">Pembuat Surat</label>
+              <label for="create_tujuan_tugas" class="form-label">Pelaksana</label>
               <input type="text" name="tujuan" id="create_tujuan_tugas" class="form-control text-uppercase" required value="<?= old('tujuan') ?>">
             </div>
           </div>
           <div class="row mb-3">
             <div class="col-md-6">
-              <label for="create_tanggal_tugas" class="form-label">Tanggal Tugas</label>
+              <label for="create_tanggal_tugas" class="form-label">Tanggal Pembuatan</label>
               <input type="text" name="tanggal_tugas" id="create_tanggal_tugas" class="form-control" required value="<?= old('tanggal_tugas') ?>">
             </div>
             <div class="col-md-6">
@@ -33,16 +33,11 @@
             </div>
           </div>
           <div class="mb-4">
-            <div class="row">
+            <div class="row align-items-end">
               <div class="col-md-6">
-                <label for="create_file_surat_tugas" class="form-label">File Surat (Opsional)</label>
-                <input type="file" name="file_surat" id="create_file_surat_tugas" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
-                <div id="create_filePreview_tugas" class="mt-2 text-info small"></div>
-              </div>
-              <div class="col-md-6">
-                <label for="create_tujuan_surat_tugas" class="form-label">Tujuan Surat</label>
+                <label for="create_tujuan_surat_tugas" class="form-label">Kegiatan</label>
                 <select name="tujuan_surat" id="create_tujuan_surat_tugas" class="form-select text-uppercase" required>
-                  <option value="">- Pilih Tujuan Surat -</option>
+                  <option value="">- Pilih Siapa yg Berkegiatan -</option>
                   <option value="KEPALA KANTOR">KEPALA KANTOR</option>
                   <option value="KASUBBAG TU">KASUBBAG TU</option>
                   <option value="SEKRETARIAT">SEKRETARIAT</option>
@@ -52,6 +47,17 @@
                   <option value="LAINNYA">LAINNYA</option>
                 </select>
                 <input type="text" name="tujuan_surat_lainnya" id="create_tujuan_surat_lainnya_tugas" class="form-control text-uppercase mt-2" placeholder="Isi tujuan surat lainnya..." style="display:none;" value="<?= old('tujuan_surat_lainnya') ?>">
+              </div>
+              <div class="col-md-6">
+                <label for="create_tgl_pelaksanaan" class="form-label">Tanggal Pelaksanaan</label>
+                <input type="text" name="tgl_pelaksanaan" id="create_tgl_pelaksanaan" class="form-control" placeholder="YYYY-MM-DD" value="<?= old('tgl_pelaksanaan') ?>">
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-md-12">
+                <label for="create_file_surat_tugas" class="form-label">File Surat (Opsional)</label>
+                <input type="file" name="file_surat" id="create_file_surat_tugas" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                <div id="create_filePreview_tugas" class="mt-2 text-info small"></div>
               </div>
             </div>
           </div>

@@ -72,20 +72,28 @@
               <a href="<?= base_url('surattugas') ?>" class="nav-link p-0<?= $isTugas ? ' active-underline' : '' ?>" style="font-weight:600;<?= $isTugas ? 'color:#81d4fa;' : 'color:#fff;' ?>">
                 <i class="bi bi-briefcase"></i> Surat Tugas
               </a>
+              <?php if (session()->get('role') === 'admin'): ?>
+                <span style="color:#888;">|</span>
+                <a href="<?= base_url('user') ?>" class="nav-link p-0<?= $seg1 === 'user' ? ' active-underline' : '' ?>" style="font-weight:600;<?= $seg1 === 'user' ? 'color:#81d4fa;' : 'color:#fff;' ?>">
+                  <i class="bi bi-people"></i> Monitoring User
+                </a>
+              <?php endif; ?>
             </li>
           </ul>
 
-          <div class="d-flex gap-2">
-            <a href="#" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratMasuk">
-              <i class="bi bi-plus-circle"></i> Masuk
-            </a>
-            <a href="#" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratKeluar">
-              <i class="bi bi-plus-circle-fill"></i> Keluar
-            </a>
-            <a href="#" class="btn btn-success btn-sm text-dark" data-bs-toggle="modal" data-bs-target="#modalCreateSuratTugas">
-              <i class="bi bi-briefcase-fill"></i> Tugas
-            </a>
-          </div>
+          <?php if (session()->get('role') !== 'viewer'): ?>
+            <div class="d-flex gap-2">
+              <a href="#" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratMasuk">
+                <i class="bi bi-plus-circle"></i> Masuk
+              </a>
+              <a href="#" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalCreateSuratKeluar">
+                <i class="bi bi-plus-circle-fill"></i> Keluar
+              </a>
+              <a href="#" class="btn btn-success btn-sm text-dark" data-bs-toggle="modal" data-bs-target="#modalCreateSuratTugas">
+                <i class="bi bi-briefcase-fill"></i> Tugas
+              </a>
+            </div>
+          <?php endif; ?>
 
           <!-- User Dropdown Menu with Avatar, Username, and Menu Items -->
           <div class="dropdown ms-3">

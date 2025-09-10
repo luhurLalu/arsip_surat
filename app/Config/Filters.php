@@ -58,7 +58,11 @@ class Filters extends BaseFilters
         'after' => [
             'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
-            'toolbar',     // Debug Toolbar
+            // 'toolbar' intentionally removed from required-after to avoid
+            // automatic debugbar injection on every request which can
+            // cause extra I/O and memory use. Enable toolbar only during
+            // interactive debugging by adding the alias to $globals['after']
+            // or setting CI_ENVIRONMENT=development when needed.
         ],
     ];
 
@@ -71,7 +75,7 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // 'honeypot',
-            // 'csrf',
+            'csrf',
             // 'invalidchars',
         ],
         'after' => [

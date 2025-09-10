@@ -15,19 +15,23 @@ class SuratTugas extends BaseController
 
     public function index()
     {
-        $data['surattugas'] = $this->suratTugas->orderBy('tanggal_tugas', 'DESC')->findAll();
-        return view('surattugas/index', $data);
+    $perPage = 25;
+    $data['surattugas'] = $this->suratTugas->orderBy('tanggal_tugas', 'DESC')->paginate($perPage);
+    $data['pager'] = $this->suratTugas->pager;
+    return view('surattugas/index', $data);
     }
 
     // create() removed: creation handled via modal in index view
 
     public function store()
     {
+    $this->checkRole(['admin','staff']);
         $validation = \Config\Services::validation();
         $rules = [
             'nomor_surat'    => 'required',
             'tujuan_surat'   => 'required',
             'tanggal_tugas'  => 'required|valid_date',
+            'tgl_pelaksanaan' => 'permit_empty|valid_date',
             'perihal'        => 'required',
             'file_surat'     => 'uploaded[file_surat]|max_size[file_surat,2048]|ext_in[file_surat,pdf,jpg,jpeg,png]'
         ];
@@ -59,6 +63,7 @@ class SuratTugas extends BaseController
             'tujuan'        => $tujuan,
             'tujuan_surat'  => $tujuanSurat,
             'tanggal_tugas' => $this->request->getPost('tanggal_tugas'),
+            'tgl_pelaksanaan' => $this->request->getPost('tgl_pelaksanaan') ?: null,
             'perihal'       => $this->request->getPost('perihal'),
             'file_surat'    => $fileName
         ]);
@@ -79,10 +84,12 @@ class SuratTugas extends BaseController
 
     public function update($id)
     {
+    $this->checkRole(['admin','staff']);
         $rules = [
             'nomor_surat'   => 'required',
             'tujuan_surat'  => 'required',
             'tanggal_tugas' => 'required|valid_date',
+            'tgl_pelaksanaan' => 'permit_empty|valid_date',
             'perihal'       => 'required',
         ];
         if (!$this->validate($rules)) {
@@ -98,6 +105,7 @@ class SuratTugas extends BaseController
             'tujuan'        => $this->request->getPost('tujuan'),
             'tujuan_surat'  => $tujuanSurat,
             'tanggal_tugas' => $this->request->getPost('tanggal_tugas'),
+            'tgl_pelaksanaan' => $this->request->getPost('tgl_pelaksanaan') ?: null,
             'perihal'       => $this->request->getPost('perihal'),
         ];
         $file = $this->request->getFile('file_surat');
@@ -112,6 +120,7 @@ class SuratTugas extends BaseController
 
     public function delete($id)
     {
+    $this->checkRole(['admin','staff']);
         $surat = $this->suratTugas->find($id);
         if ($surat) {
             if ($surat['file_surat'] && file_exists('uploads/surattugas/' . $surat['file_surat'])) {
@@ -124,8 +133,8 @@ class SuratTugas extends BaseController
     }
     public function cleanup()
     {
-        $files = scandir('uploads/surattugas/');
-        $dataFileSurat = array_column($this->suratTugas->findAll(), 'file_surat');
+    $files = scandir('uploads/surattugas/');
+    $dataFileSurat = $this->suratTugas->select('file_surat')->findColumn('file_surat');
 
         foreach ($files as $file) {
             if ($file === '.' || $file === '..') continue;
@@ -139,6 +148,7 @@ class SuratTugas extends BaseController
     // Bulk delete Surat Tugas 
     public function bulkdelete()
     {
+    $this->checkRole(['admin','staff']);
         $ids = $this->request->getPost('ids');
         if (!$ids || !is_array($ids)) {
             return redirect()->to('surattugas')->with('error', 'Tidak ada data yang dipilih.');

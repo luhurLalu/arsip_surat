@@ -14,7 +14,8 @@ class SuratTugasModel extends Model
         'nomor_surat',
         'tujuan',
         'tujuan_surat',
-        'tanggal_tugas',
+    'tanggal_tugas',
+    'tgl_pelaksanaan',
         'perihal',
         'file_surat'
     ];

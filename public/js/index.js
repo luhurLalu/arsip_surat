@@ -54,11 +54,11 @@ if (formEdit && editButtons.length > 0) {
       // Flatpickr for tanggal_surat
       if (window.flatpickr && document.getElementById('edit_tanggal_surat')) {
         flatpickr('#edit_tanggal_surat', {
-          dateFormat: 'Y-m-d',
-          altInput: true,
-          altFormat: 'l, d F Y',
-          allowInput: true
-        }).setDate(this.dataset.tanggal, true);
+            dateFormat: 'Y-m-d',
+            altInput: true,
+            altFormat: 'l, d F Y',
+            allowInput: false
+          }).setDate(this.dataset.tanggal, true);
         document.getElementById('edit_tanggal_surat').value = this.dataset.tanggal;
       } else {
         document.getElementById('edit_tanggal_surat').value = this.dataset.tanggal;
@@ -114,7 +114,12 @@ if (formEditMasuk && editButtonsMasuk.length > 0) {
         }
       }
       if (window.flatpickr && document.getElementById('edit_tanggal_terima')) {
-        flatpickr('#edit_tanggal_terima').setDate(this.dataset.tanggal, true);
+        flatpickr('#edit_tanggal_terima', {
+          dateFormat: 'Y-m-d',
+          altInput: true,
+          altFormat: 'l, d F Y',
+          allowInput: false
+        }).setDate(this.dataset.tanggal, true);
         document.getElementById('edit_tanggal_terima').value = this.dataset.tanggal;
       }
       // Populate disposisi fields
@@ -122,14 +127,17 @@ if (formEditMasuk && editButtonsMasuk.length > 0) {
         document.getElementById('edit_isi_disposisi').value = this.dataset.isi_disposisi || '';
       }
       if (document.getElementById('edit_tgl_disposisi')) {
-        const tglVal = this.dataset.tgl_disposisi || '';
+        // Normalize possible placeholder values stored in DB (e.g. '0000-00-00' or '-')
+        let tglVal = (this.dataset.tgl_disposisi || '').toString().trim();
+        if (tglVal === '0000-00-00' || tglVal === '-' ) tglVal = '';
+
         if (window.flatpickr) {
           try {
             flatpickr('#edit_tgl_disposisi', {
               dateFormat: 'Y-m-d',
               altInput: true,
               altFormat: 'l, d F Y',
-              allowInput: true
+              allowInput: false
             }).setDate(tglVal || null, true);
             document.getElementById('edit_tgl_disposisi').value = tglVal;
           } catch (e) {
@@ -209,12 +217,30 @@ if (formEditTugas && editButtonsTugas.length > 0) {
             dateFormat: 'Y-m-d',
             altInput: true,
             altFormat: 'l, d F Y',
-            allowInput: true
+            allowInput: false
           }).setDate(tanggal, true);
           tanggalInput.value = tanggal;
         } catch (e) { tanggalInput.value = tanggal; }
       } else if (tanggalInput) {
         tanggalInput.value = tanggal;
+      }
+
+      // tgl pelaksanaan (normalize sentinel values)
+      const tglPelInput = document.getElementById('edit_tgl_pelaksanaan');
+      if (tglPelInput) {
+        let pel = (this.dataset.tgl_pelaksanaan || '').toString().trim();
+        if (pel === '0000-00-00' || pel === '-') pel = '';
+        if (window.flatpickr) {
+            try {
+            flatpickr('#edit_tgl_pelaksanaan', {
+              dateFormat: 'Y-m-d',
+              altInput: true,
+              altFormat: 'l, d F Y',
+              allowInput: false
+            }).setDate(pel || null, true);
+            tglPelInput.value = pel;
+          } catch (e) { tglPelInput.value = pel; }
+        } else { tglPelInput.value = pel; }
       }
 
       const perihalInput = document.getElementById('edit_perihal_tugas');
