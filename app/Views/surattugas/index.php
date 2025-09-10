@@ -33,8 +33,8 @@
             <th class="col-nomor">Nomor Surat</th>
             <th class="col-pengirim" style="width:120px;">Pelaksana</th>
             <th class="col-tujuan">Kegiatan</th>
-             <th class="col-tgl-pelaksanaan" style="width:160px;">Tgl Pelaksanaan</th>
-            <th class="col-tanggal" style="width:160px;">Tgl Pembuatan</th>
+            <th class="col-tanggal" style="width:160px;">Tgl Surat</th>
+            <th class="col-tgl-pelaksanaan" style="width:160px;">Tgl Pelaksanaan</th>
             <th class="col-perihal">Perihal</th>
             <th class="col-aksi">Aksi</th>
           </tr>

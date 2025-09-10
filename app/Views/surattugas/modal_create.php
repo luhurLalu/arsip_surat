@@ -24,7 +24,7 @@
           </div>
           <div class="row mb-3">
             <div class="col-md-6">
-              <label for="create_tanggal_tugas" class="form-label">Tanggal Pembuatan</label>
+              <label for="create_tanggal_tugas" class="form-label">Tanggal Surat</label>
               <input type="text" name="tanggal_tugas" id="create_tanggal_tugas" class="form-control" required value="<?= old('tanggal_tugas') ?>">
             </div>
             <div class="col-md-6">
@@ -74,4 +74,17 @@
 </div>
 
 <!-- Module: surattugas behavior loaded from centralized module -->
-<script src="<?= base_url('js/modules/surattugas.js') ?>"></script>
+<script src="<?= base_url('js/modules/surattugas.js') ?>" defer></script>
+<script>
+  // Ensure flatpickr is attached when the create modal is opened (hosting edge cases)
+  document.addEventListener('DOMContentLoaded', function(){
+    try {
+      var modal = document.getElementById('modalCreateSuratTugas');
+      if (modal && typeof bootstrap !== 'undefined') {
+        modal.addEventListener('shown.bs.modal', function () {
+          try { if (window.attachFlatpickr) window.attachFlatpickr('#create_tgl_pelaksanaan'); } catch(e){}
+        });
+      }
+    } catch(e){}
+  });
+</script>

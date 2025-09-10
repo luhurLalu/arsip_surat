@@ -33,7 +33,7 @@
 
             <div class="row mb-3">
               <div class="col-md-6">
-                <label for="tanggal_tugas" class="form-label">Tanggal Tugas</label>
+                <label for="tanggal_tugas" class="form-label">Tanggal Surat</label>
                 <input type="text" name="tanggal_tugas" id="tanggal_tugas" class="form-control" value="<?= esc($surat['tanggal_tugas']) ?>" required>
               </div>
               <div class="col-md-6">

@@ -26,7 +26,7 @@
           </div>
           <div class="row mb-3">
             <div class="col-md-6">
-              <label for="edit_tanggal_tugas" class="form-label">Tanggal Tugas</label>
+              <label for="edit_tanggal_tugas" class="form-label">Tanggal Surat</label>
               <input type="text" name="tanggal_tugas" id="edit_tanggal_tugas" class="form-control" required>
             </div>
             <div class="col-md-6">
@@ -85,4 +85,17 @@
 </div>
 
 <!-- initialization moved to public/js/modules/surattugas.js -->
-<script src="<?= base_url('js/modules/surattugas.js') ?>"></script>
+<script src="<?= base_url('js/modules/surattugas.js') ?>" defer></script>
+<script>
+  // Ensure flatpickr is attached when the edit modal is opened (hosting edge cases)
+  document.addEventListener('DOMContentLoaded', function(){
+    try {
+      var modal = document.getElementById('modalEditSuratTugas');
+      if (modal && typeof bootstrap !== 'undefined') {
+        modal.addEventListener('shown.bs.modal', function () {
+          try { if (window.attachFlatpickr) window.attachFlatpickr('#edit_tgl_pelaksanaan'); } catch(e){}
+        });
+      }
+    } catch(e){}
+  });
+</script>
