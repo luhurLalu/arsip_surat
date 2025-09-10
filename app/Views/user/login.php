@@ -2,7 +2,7 @@
 <?= $this->section('content') ?>
 
 <!-- Include custom login background CSS (from public/loginstyle) -->
-<link rel="stylesheet" href="<?= base_url('loginstyle/css') ?>">
+<link rel="stylesheet" href="<?= base_url('loginstyle/login.css') ?>">
 
 <style>
   /* Override to prevent any page scrolling and ensure full-viewport background */
