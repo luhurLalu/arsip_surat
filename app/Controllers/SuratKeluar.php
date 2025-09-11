@@ -56,7 +56,7 @@ class SuratKeluar extends BaseController
         $fileName = $file->getRandomName();
         $file->move('uploads/suratkeluar', $fileName);
         $pengirim = $this->request->getPost('pengirim');
-        $tujuanSurat = $this->request->getPost('tujuan_surat');
+    $tujuanSurat = $this->request->getPost('tujuan_surat');
         // support case-insensitive value for "Lainnya" (e.g. LAINNYA)
         if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
@@ -84,8 +84,9 @@ class SuratKeluar extends BaseController
     // ✏️ Form edit
     public function edit($id)
     {
-        $data['surat'] = $this->suratKeluar->find($id);
-        return view('suratkeluar/edit', $data);
+        // Edit page removed: editing is handled via modal in the index page.
+        // Redirect to index to keep the route safe-to-call.
+        return redirect()->to('suratkeluar');
     }
 
     // 🔁 Update surat keluar
@@ -108,8 +109,10 @@ class SuratKeluar extends BaseController
         if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
+        // Ambil data saat ini supaya kita tidak menimpa nomor_surat untuk non-admin
+        $current = $this->suratKeluar->find($id);
         $data = [
-            'nomor_surat'   => $this->request->getPost('nomor_surat'),
+            'nomor_surat'   => session()->get('role') === 'admin' ? $this->request->getPost('nomor_surat') : ($current['nomor_surat'] ?? ''),
             'pengirim'      => $this->request->getPost('pengirim'),
             'tujuan_surat'  => $tujuanSurat,
             'tujuan'        => $tujuanSurat,

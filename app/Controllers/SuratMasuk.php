@@ -115,7 +115,10 @@ class SuratMasuk extends BaseController
                     ->orLike('perihal', $keyword);
         }
 
-    $perPage = 25;
+    // Show at least 25 per page but expand to the total count so small datasets
+    // (like currently 31) are shown entirely on the index page as requested.
+    $total = (int) $this->suratMasuk->countAll();
+    $perPage = max(25, $total);
     $data['suratmasuk'] = $builder->orderBy('tanggal_terima', 'DESC')->paginate($perPage);
     $data['pager'] = $builder->pager ?? service('pager');
         $data['keyword'] = $keyword;
@@ -136,12 +139,8 @@ class SuratMasuk extends BaseController
 
     public function edit($id)
     {
-        $surat = $this->suratMasuk->find($id);
-        if (!$surat) {
-            throw new \CodeIgniter\Exceptions\PageNotFoundException("Data tidak ditemukan");
-        }
-
-        return view('suratmasuk/edit', ['surat' => $surat]);
+    // Edit page removed: editing is handled via modal in the index page.
+    return redirect()->to('suratmasuk');
     }
 
     public function update($id)
@@ -176,8 +175,10 @@ class SuratMasuk extends BaseController
             $tglDisposisi = '-';
         }
 
+        // Only allow admin to change nomor_surat; otherwise keep current
+        $current = $this->suratMasuk->find($id);
         $data = [
-            'nomor_surat'    => $this->request->getPost('nomor_surat'),
+            'nomor_surat'    => session()->get('role') === 'admin' ? $this->request->getPost('nomor_surat') : ($current['nomor_surat'] ?? ''),
             'pengirim'       => $this->request->getPost('pengirim'),
             'tujuan_surat'   => $tujuanSurat,
             'tanggal_terima' => $this->request->getPost('tanggal_terima'),

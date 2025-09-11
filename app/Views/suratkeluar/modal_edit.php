@@ -17,7 +17,7 @@
           <div class="row mb-3">
             <div class="col-md-6">
               <label for="edit_nomor_surat" class="form-label">Nomor Surat</label>
-              <input type="text" name="nomor_surat" id="edit_nomor_surat" class="form-control" readonly required value="<?= isset($surat['nomor_surat']) ? esc($surat['nomor_surat']) : '' ?>">
+              <input type="text" name="nomor_surat" id="edit_nomor_surat" class="form-control" <?= session()->get('role') !== 'admin' ? 'readonly' : '' ?> required value="<?= isset($surat['nomor_surat']) ? esc($surat['nomor_surat']) : '' ?>">
             </div>
               <div class="col-md-6">
               <label for="edit_pengirim" class="form-label">Pembuat Surat</label>

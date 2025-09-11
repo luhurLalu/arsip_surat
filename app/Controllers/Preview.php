@@ -17,11 +17,20 @@ class Preview extends BaseController
         } else {
             throw new \CodeIgniter\Exceptions\PageNotFoundException('File tidak ditemukan');
         }
+        // Ensure correct Content-Type for PDFs (some PHP installs report generic octet-stream)
+        $ext = strtolower(pathinfo($filepath, PATHINFO_EXTENSION));
         $mime = mime_content_type($filepath);
+        if ($ext === 'pdf') {
+            $mime = 'application/pdf';
+        }
+
         $response = service('response');
+        $body = file_get_contents($filepath);
+        // Add Content-Length to help browsers decide display vs download
         return $response
             ->setHeader('Content-Type', $mime)
             ->setHeader('Content-Disposition', 'inline; filename="'.$filename.'"')
-            ->setBody(file_get_contents($filepath));
+            ->setHeader('Content-Length', (string) strlen($body))
+            ->setBody($body);
     }
 }

@@ -17,7 +17,7 @@
           <div class="row mb-3">
             <div class="col-md-6">
               <label for="edit_nomor_surat_tugas" class="form-label">Nomor Surat</label>
-              <input type="text" name="nomor_surat" id="edit_nomor_surat_tugas" class="form-control" readonly required>
+              <input type="text" name="nomor_surat" id="edit_nomor_surat_tugas" class="form-control" <?= session()->get('role') !== 'admin' ? 'readonly' : '' ?> required>
             </div>
             <div class="col-md-6">
               <label for="edit_tujuan_tugas" class="form-label">Pembuat Surat</label>

@@ -423,8 +423,10 @@ iframe {
 }
 
 /* 🆙 UPPERCASE TEXT IN TABLE CELLS */
-.table td,
-.table th {
+/* Apply uppercase to table cells by default but exclude the nomor (number) column
+   so `nomor_surat` displays with the original user-entered casing. */
+.table td:not(.col-nomor),
+.table th:not(.col-nomor) {
   text-transform: uppercase;
 }
 

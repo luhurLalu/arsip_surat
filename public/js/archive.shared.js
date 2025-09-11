@@ -1,7 +1,3 @@
-/* Shared client logic for search, pagination, bulk delete, and modal handling.
-   Centralized for suratmasuk, suratkeluar, surattugas.
-*/
-
 document.addEventListener('DOMContentLoaded', function () {
   const searchInput = document.getElementById('searchInput');
   const table = document.getElementById('suratTable');
@@ -176,10 +172,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const title = btn.getAttribute('data-tujuan') || btn.getAttribute('data-pengirim') || '';
       const nomor = btn.getAttribute('data-nomor') || '';
       if (modalBody) {
-        // display uppercase and escape any HTML characters
-        const safeTitle = escapeHtml((title || '').toUpperCase());
-        const safeNomor = escapeHtml((nomor || '').toUpperCase());
-        modalBody.innerHTML = `🗑️ Hapus surat <strong>${safeTitle}</strong>?<br>Nomor: <strong>${safeNomor}</strong>`;
+  // escape any HTML characters; preserve nomor exactly as provided (no forced uppercase)
+  const safeTitle = escapeHtml((title || '').toUpperCase());
+  const safeNomor = escapeHtml((nomor || ''));
+  modalBody.innerHTML = `🗑️ Hapus surat <strong>${safeTitle}</strong>?<br>Nomor: <strong>${safeNomor}</strong>`;
       }
       if (formHapusGlobal) formHapusGlobal.setAttribute('action', actionUrl || '#');
 

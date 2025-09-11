@@ -78,8 +78,8 @@ class SuratTugas extends BaseController
 
     public function edit($id)
     {
-        $data['surat'] = $this->suratTugas->find($id);
-        return view('surattugas/edit', $data);
+    // Edit page removed: editing is handled via modal in the index page.
+    return redirect()->to('surattugas');
     }
 
     public function update($id)
@@ -100,8 +100,10 @@ class SuratTugas extends BaseController
         if (strtolower(trim((string) $tujuanSurat)) === 'lainnya') {
             $tujuanSurat = $this->request->getPost('tujuan_surat_lainnya');
         }
+        // Only allow admin to change nomor_surat; otherwise keep current
+        $current = $this->suratTugas->find($id);
         $data = [
-            'nomor_surat'   => $this->request->getPost('nomor_surat'),
+            'nomor_surat'   => session()->get('role') === 'admin' ? $this->request->getPost('nomor_surat') : ($current['nomor_surat'] ?? ''),
             'tujuan'        => $this->request->getPost('tujuan'),
             'tujuan_surat'  => $tujuanSurat,
             'tanggal_tugas' => $this->request->getPost('tanggal_tugas'),
